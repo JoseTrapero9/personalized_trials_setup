@@ -15,7 +15,8 @@ import time
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 EVENT_LOG = os.path.join(BASE_DIR, "logs", "camera_events.csv")
 
-BANDWIDTH_LIMIT_PERCENT = 90      # limit the camera to this share of the measured USB bandwidth (0 = no limit)
+BANDWIDTH_LIMIT_PERCENT = 0       # 0 = no bandwidth limit (default). With a limit (e.g. 90 = 90 % of the measured
+                                  # bandwidth) the MC050 opened but never delivered a frame (XIMEA error 10), so it is off.
 USB2_BELOW_MBIT = 1000            # less than this available = the camera runs at USB 2 speed
 
 
@@ -42,6 +43,11 @@ def usb_check(cam, fps, say, limit_percent=BANDWIDTH_LIMIT_PERCENT):
             cam.set_param("limit_bandwidth", limited)
         except Exception:
             limited = None
+    else:
+        try:
+            cam.set_param("limit_bandwidth_mode", "XI_OFF")   # make sure no limit is active on the camera
+        except Exception:
+            pass
     parts = [f"USB link: {avail:.0f} Mbit/s available" if avail else "USB link: speed unknown"]
     if need:
         parts.append(f"camera needs ~{need:.0f} Mbit/s ({w}x{h} @ {fps:g} fps)")
