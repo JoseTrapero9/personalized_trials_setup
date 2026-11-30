@@ -48,7 +48,7 @@ class ArcadeScoreboardScreen(QWidget):
         layout.addWidget(self.score_label)
 
         self.prompt_label = QLabel(
-            "ENTER YOUR INITIALS\n[LEFT / RIGHT ARROW] = Select Letter    [DOWN ARROW] = Confirm"
+            "ENTER YOUR INITIALS\nType the 3 letters on the keyboard   |   or [LEFT / RIGHT] choose, [DOWN] confirm"
         )
         self.prompt_label.setFont(QFont("Courier", 20, QFont.Bold))
         self.prompt_label.setStyleSheet("color: #A3E635;")
@@ -117,7 +117,8 @@ class ArcadeScoreboardScreen(QWidget):
             self.footer_label.setText("Press [DOWN ARROW] to continue")
         else:
             self.prompt_label.setText(
-                "ENTER YOUR INITIALS\n[LEFT / RIGHT ARROW] = Choose Letter   |   [DOWN ARROW] = Confirm Letter"
+                "ENTER YOUR INITIALS\nType the 3 letters on the keyboard (BACKSPACE = back)\n"
+                "or [LEFT / RIGHT ARROW] = choose letter   |   [DOWN ARROW] = confirm letter"
             )
         self._update_slots_ui()
         self._render_leaderboard()
@@ -192,24 +193,33 @@ class ArcadeScoreboardScreen(QWidget):
             lines.append(f" #{mine[0]:<4}  {mine[1]:<5}  {mine[2]:05d}  ◄ YOU")
         self.board_label.setText("\n".join(lines))
 
+    def _confirm_slot(self):
+        self.slot_idx += 1
+        self._update_slots_ui()
+        if self.slot_idx == 3:
+            self._save_current_score()
+            self.prompt_label.setText("SCORE SAVED!")
+            self.footer_label.setText("Press [DOWN ARROW] or [ENTER] to continue")
+
     def keyPressEvent(self, event):
         if event.isAutoRepeat():
             return
 
         if self.slot_idx < 3:
-            if event.key() == Qt.Key_Left:
+            if Qt.Key_A <= event.key() <= Qt.Key_Z:          # typed on the keyboard: letter + next slot
+                self.letters[self.slot_idx] = event.key() - Qt.Key_A
+                self._confirm_slot()
+            elif event.key() == Qt.Key_Backspace and self.slot_idx > 0:
+                self.slot_idx -= 1                            # back to the previous letter
+                self._update_slots_ui()
+            elif event.key() == Qt.Key_Left:
                 self.letters[self.slot_idx] = (self.letters[self.slot_idx] - 1) % 26
                 self._update_slots_ui()
             elif event.key() == Qt.Key_Right:
                 self.letters[self.slot_idx] = (self.letters[self.slot_idx] + 1) % 26
                 self._update_slots_ui()
             elif event.key() in (Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter):
-                self.slot_idx += 1
-                self._update_slots_ui()
-                if self.slot_idx == 3:
-                    self._save_current_score()
-                    self.prompt_label.setText("SCORE SAVED!")
-                    self.footer_label.setText("Press [DOWN ARROW] to continue")
+                self._confirm_slot()
         else:
             if event.key() in (Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter):
                 self.finish_callback()
