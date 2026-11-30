@@ -3,8 +3,8 @@
  "voice": "Microsoft David Desktop - English (United States)",
  "voice_source": "desktop",
  "rate": 2,
- "script_hash": "545489023492",
- "generated": "2026-11-30 12:00:15",
+ "script_hash": "5b2af867b557",
+ "generated": "2026-11-30 14:55:47",
  "clips": {
   "filler_00": {
    "parts": [
@@ -198,10 +198,10 @@
    "parts": [
     "Pressure rising.",
     "Hit the button labeled purple.",
-    "Attention!",
+    "Attention, failure!",
     "Plus the purple button."
    ],
-   "duration_s": 5.705
+   "duration_s": 6.4
   },
   "prob_e002": {
    "parts": [
@@ -215,16 +215,16 @@
   "prob_e003": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Tap the green button.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 6.092
+   "duration_s": 6.787
   },
   "prob_e004": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -232,23 +232,23 @@
     "Clear station.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 16.352
+   "duration_s": 16.512
   },
   "prob_e005": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Hit the button labeled blue.",
     "Then the purple button."
    ],
-   "duration_s": 8.837
+   "duration_s": 9.297
   },
   "prob_e006": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -256,7 +256,7 @@
     "Clear station.",
     "Next, the button labeled red."
    ],
-   "duration_s": 16.648
+   "duration_s": 16.808
   },
   "prob_e007": {
    "parts": [
@@ -269,69 +269,69 @@
   "prob_e008": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "First, the yellow button.",
     "Next, the button labeled red."
    ],
-   "duration_s": 6.647
+   "duration_s": 7.342
   },
   "prob_e009": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Hit the button labeled blue.",
     "And the button labeled red."
    ],
-   "duration_s": 10.696
+   "duration_s": 11.661
   },
   "prob_e010": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Use the red button.",
     "Rebooting.",
     "Next, the yellow button."
    ],
-   "duration_s": 10.841
+   "duration_s": 11.806
   },
   "prob_e011": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Use the blue button.",
     "Next, the button labeled blue."
    ],
-   "duration_s": 6.057
+   "duration_s": 6.752
   },
   "prob_e012": {
    "parts": [
     "Pressure rising.",
     "Tap the red button.",
-    "Attention!",
+    "Attention, failure!",
     "Plus the button labeled purple."
    ],
-   "duration_s": 5.714
+   "duration_s": 6.409
   },
   "prob_e013": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Hit the red button.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 8.961
+   "duration_s": 9.421
   },
   "prob_e014": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -339,31 +339,31 @@
     "Clear station.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 15.991
+   "duration_s": 16.151
   },
   "prob_e015": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Tap the blue button.",
     "Next, the red button."
    ],
-   "duration_s": 10.792
+   "duration_s": 11.757
   },
   "prob_e016": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Tap the button labeled red.",
     "And the yellow button."
    ],
-   "duration_s": 10.517
+   "duration_s": 11.481
   },
   "prob_e017": {
    "parts": [
@@ -384,24 +384,24 @@
   },
   "prob_e019": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Hit the yellow button.",
     "Next, the button labeled green."
    ],
-   "duration_s": 7.717
+   "duration_s": 8.41
   },
   "prob_e020": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Hit the button labeled red.",
     "Plus the green button."
    ],
-   "duration_s": 8.942
+   "duration_s": 9.402
   },
   "prob_e021": {
    "parts": [
@@ -409,15 +409,15 @@
     "Do not press black button.",
     "Transformer broken.",
     "Use the yellow button.",
-    "Alert.",
+    "Alert in terminal.",
     "Next, the button labeled green."
    ],
-   "duration_s": 9.468
+   "duration_s": 9.928
   },
   "prob_e022": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -425,12 +425,12 @@
     "Tap the green button.",
     "Last, the yellow button."
    ],
-   "duration_s": 16.055
+   "duration_s": 16.215
   },
   "prob_e023": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -438,34 +438,34 @@
     "First, the red button.",
     "Next, the green button."
    ],
-   "duration_s": 16.595
+   "duration_s": 16.755
   },
   "prob_e024": {
    "parts": [
     "Pressure rising.",
     "Use the button labeled purple.",
-    "Attention!",
+    "Attention, failure!",
     "Last, the blue button."
    ],
-   "duration_s": 6.056
+   "duration_s": 6.751
   },
   "prob_e025": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Press the yellow button.",
     "And the button labeled yellow."
    ],
-   "duration_s": 5.641
+   "duration_s": 6.336
   },
   "prob_e026": {
    "parts": [
     "Pressure rising.",
     "Hit the blue button.",
-    "Attention!",
+    "Attention, failure!",
     "Then the button labeled purple."
    ],
-   "duration_s": 5.466
+   "duration_s": 6.161
   },
   "prob_e027": {
    "parts": [
@@ -477,25 +477,25 @@
   },
   "prob_e028": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Tap the green button.",
     "Rebooting.",
     "Next, the yellow button."
    ],
-   "duration_s": 10.896
+   "duration_s": 11.86
   },
   "prob_e029": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the blue button.",
     "And the button labeled red."
    ],
-   "duration_s": 7.101
+   "duration_s": 7.795
   },
   "prob_e030": {
    "parts": [
@@ -521,10 +521,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Tap the button labeled red.",
-    "Alert.",
+    "Alert in terminal.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 9.298
+   "duration_s": 9.758
   },
   "prob_e033": {
    "parts": [
@@ -549,21 +549,21 @@
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Tap the button labeled green.",
     "Last, the blue button."
    ],
-   "duration_s": 9.378
+   "duration_s": 9.838
   },
   "prob_e036": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the red button.",
     "Then the blue button."
    ],
-   "duration_s": 6.846
+   "duration_s": 7.539
   },
   "prob_e037": {
    "parts": [
@@ -578,36 +578,36 @@
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "First, the button labeled blue.",
     "Plus the red button."
    ],
-   "duration_s": 9.502
+   "duration_s": 9.962
   },
   "prob_e039": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "First, the button labeled green.",
     "Next, the yellow button."
    ],
-   "duration_s": 10.017
+   "duration_s": 10.477
   },
   "prob_e040": {
    "parts": [
     "Pressure rising.",
     "Use the red button.",
-    "Attention!",
+    "Attention, failure!",
     "Plus the blue button."
    ],
-   "duration_s": 5.31
+   "duration_s": 6.005
   },
   "prob_e041": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -615,17 +615,17 @@
     "Press the button labeled green.",
     "Last, the purple button."
    ],
-   "duration_s": 16.461
+   "duration_s": 16.621
   },
   "prob_e042": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Press the button labeled purple.",
-    "Alarm.",
+    "Red alarm.",
     "Last, the blue button."
    ],
-   "duration_s": 7.797
+   "duration_s": 8.49
   },
   "prob_e043": {
    "parts": [
@@ -633,13 +633,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the button labeled purple.",
     "Plus the red button."
    ],
-   "duration_s": 19.003
+   "duration_s": 20.018
   },
   "prob_e044": {
    "parts": [
@@ -661,10 +661,10 @@
    "parts": [
     "Pressure rising.",
     "Hit the blue button.",
-    "Attention!",
+    "Attention, failure!",
     "Then the purple button."
    ],
-   "duration_s": 5.19
+   "duration_s": 5.885
   },
   "prob_e047": {
    "parts": [
@@ -677,24 +677,24 @@
   },
   "prob_e048": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Press the red button.",
-    "Alarm.",
+    "Red alarm.",
     "Plus the purple button."
    ],
-   "duration_s": 7.176
+   "duration_s": 7.869
   },
   "prob_e049": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the button labeled purple.",
     "Plus the button labeled green."
    ],
-   "duration_s": 9.449
+   "duration_s": 9.909
   },
   "prob_e050": {
    "parts": [
@@ -707,7 +707,7 @@
   "prob_e051": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -715,31 +715,31 @@
     "Hit the green button.",
     "Then the yellow button."
    ],
-   "duration_s": 15.444
+   "duration_s": 15.604
   },
   "prob_e052": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Use the purple button.",
     "Rebooting.",
     "Then the green button."
    ],
-   "duration_s": 10.361
+   "duration_s": 11.325
   },
   "prob_e053": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "First, the green button.",
     "And the button labeled green."
    ],
-   "duration_s": 11.113
+   "duration_s": 12.077
   },
   "prob_e054": {
    "parts": [
@@ -753,16 +753,16 @@
   "prob_e055": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "First, the blue button.",
     "Last, the button labeled purple."
    ],
-   "duration_s": 6.618
+   "duration_s": 7.313
   },
   "prob_e056": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -770,18 +770,18 @@
     "Hit the green button.",
     "And the red button."
    ],
-   "duration_s": 15.35
+   "duration_s": 15.51
   },
   "prob_e057": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "First, the button labeled blue.",
     "And the button labeled green."
    ],
-   "duration_s": 9.649
+   "duration_s": 10.109
   },
   "prob_e058": {
    "parts": [
@@ -789,13 +789,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Use the button labeled blue.",
     "Balance network.",
     "Last, the button labeled green."
    ],
-   "duration_s": 19.561
+   "duration_s": 20.575
   },
   "prob_e059": {
    "parts": [
@@ -803,20 +803,20 @@
     "Do not press black button.",
     "Transformer broken.",
     "Use the button labeled blue.",
-    "Alert.",
+    "Alert in terminal.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 9.75
+   "duration_s": 10.21
   },
   "prob_e060": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Hit the button labeled purple.",
-    "Alarm.",
+    "Red alarm.",
     "Last, the green button."
    ],
-   "duration_s": 7.711
+   "duration_s": 8.405
   },
   "prob_e061": {
    "parts": [
@@ -824,13 +824,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Use the green button.",
     "And the button labeled yellow."
    ],
-   "duration_s": 18.791
+   "duration_s": 19.805
   },
   "prob_e062": {
    "parts": [
@@ -838,21 +838,21 @@
     "Do not press black button.",
     "Transformer broken.",
     "Press the purple button.",
-    "Alert.",
+    "Alert in terminal.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 9.641
+   "duration_s": 10.101
   },
   "prob_e063": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Use the purple button.",
     "Next, the red button."
    ],
-   "duration_s": 9.193
+   "duration_s": 9.653
   },
   "prob_e064": {
    "parts": [
@@ -864,36 +864,36 @@
   },
   "prob_e065": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Hit the button labeled green.",
     "Rebooting.",
     "Then the button labeled red."
    ],
-   "duration_s": 10.792
+   "duration_s": 11.757
   },
   "prob_e066": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Tap the purple button.",
     "Plus the button labeled red."
    ],
-   "duration_s": 5.734
+   "duration_s": 6.429
   },
   "prob_e067": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "First, the purple button.",
     "Last, the button labeled yellow."
    ],
-   "duration_s": 11.753
+   "duration_s": 12.717
   },
   "prob_e068": {
    "parts": [
@@ -909,36 +909,36 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the button labeled purple.",
     "Last, the green button."
    ],
-   "duration_s": 19.439
+   "duration_s": 20.454
   },
   "prob_e070": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "First, the blue button.",
     "Then the button labeled blue."
    ],
-   "duration_s": 11.086
+   "duration_s": 12.051
   },
   "prob_e071": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the button labeled green.",
     "Then the green button."
    ],
-   "duration_s": 8.987
+   "duration_s": 9.447
   },
   "prob_e072": {
    "parts": [
@@ -954,20 +954,20 @@
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Use the green button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 9.097
+   "duration_s": 9.556
   },
   "prob_e074": {
    "parts": [
     "Pressure rising.",
     "First, the red button.",
-    "Attention!",
+    "Attention, failure!",
     "Next, the purple button."
    ],
-   "duration_s": 6.405
+   "duration_s": 7.1
   },
   "prob_e075": {
    "parts": [
@@ -975,13 +975,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Hit the green button.",
     "Balance network.",
     "And the purple button."
    ],
-   "duration_s": 18.439
+   "duration_s": 19.454
   },
   "prob_e076": {
    "parts": [
@@ -993,13 +993,13 @@
   },
   "prob_e077": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Press the blue button.",
     "Then the button labeled purple."
    ],
-   "duration_s": 7.287
+   "duration_s": 7.98
   },
   "prob_e078": {
    "parts": [
@@ -1012,15 +1012,15 @@
   },
   "prob_e079": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Use the button labeled purple.",
     "Rebooting.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 10.948
+   "duration_s": 11.912
   },
   "prob_e080": {
    "parts": [
@@ -1042,20 +1042,20 @@
    "parts": [
     "Pressure rising.",
     "Tap the green button.",
-    "Attention!",
+    "Attention, failure!",
     "Next, the button labeled blue."
    ],
-   "duration_s": 6.132
+   "duration_s": 6.827
   },
   "prob_e083": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Hit the green button.",
-    "Alarm.",
+    "Red alarm.",
     "And the purple button."
    ],
-   "duration_s": 6.866
+   "duration_s": 7.56
   },
   "prob_e084": {
    "parts": [
@@ -1063,18 +1063,18 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Hit the yellow button.",
     "Last, the button labeled red."
    ],
-   "duration_s": 19.228
+   "duration_s": 20.243
   },
   "prob_e085": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1082,19 +1082,19 @@
     "Clear station.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 16.202
+   "duration_s": 16.362
   },
   "prob_e086": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Tap the red button.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 10.603
+   "duration_s": 11.567
   },
   "prob_e087": {
    "parts": [
@@ -1102,29 +1102,29 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Tap the button labeled yellow.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 19.278
+   "duration_s": 20.293
   },
   "prob_e088": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Tap the yellow button.",
     "Then the button labeled green."
    ],
-   "duration_s": 8.922
+   "duration_s": 9.382
   },
   "prob_e089": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1132,7 +1132,7 @@
     "Clear station.",
     "Last, the green button."
    ],
-   "duration_s": 15.985
+   "duration_s": 16.145
   },
   "prob_e090": {
    "parts": [
@@ -1154,32 +1154,32 @@
   "prob_e092": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Tap the purple button.",
     "Last, the button labeled red."
    ],
-   "duration_s": 6.116
+   "duration_s": 6.811
   },
   "prob_e093": {
    "parts": [
     "Pressure rising.",
     "Use the button labeled green.",
-    "Attention!",
+    "Attention, failure!",
     "Plus the button labeled blue."
    ],
-   "duration_s": 5.986
+   "duration_s": 6.681
   },
   "prob_e094": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Tap the yellow button.",
     "And the blue button."
    ],
-   "duration_s": 10.215
+   "duration_s": 11.179
   },
   "prob_e095": {
    "parts": [
@@ -1191,15 +1191,15 @@
   },
   "prob_e096": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Press the button labeled blue.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 11.525
+   "duration_s": 12.489
   },
   "prob_e097": {
    "parts": [
@@ -1207,13 +1207,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Hit the green button.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 18.87
+   "duration_s": 19.885
   },
   "prob_e098": {
    "parts": [
@@ -1227,7 +1227,7 @@
   "prob_e099": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1235,27 +1235,27 @@
     "Press the yellow button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 16.073
+   "duration_s": 16.233
   },
   "prob_e100": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Tap the button labeled red.",
     "Next, the red button."
    ],
-   "duration_s": 9.398
+   "duration_s": 9.858
   },
   "prob_e101": {
    "parts": [
     "Pressure rising.",
     "Hit the button labeled green.",
-    "Attention!",
+    "Attention, failure!",
     "Then the purple button."
    ],
-   "duration_s": 5.54
+   "duration_s": 6.235
   },
   "prob_e102": {
    "parts": [
@@ -1287,10 +1287,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Use the red button.",
-    "Alert.",
+    "Alert in terminal.",
     "And the purple button."
    ],
-   "duration_s": 8.572
+   "duration_s": 9.032
   },
   "prob_e106": {
    "parts": [
@@ -1298,10 +1298,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Hit the purple button.",
-    "Alert.",
+    "Alert in terminal.",
     "And the green button."
    ],
-   "duration_s": 8.547
+   "duration_s": 9.007
   },
   "prob_e107": {
    "parts": [
@@ -1322,34 +1322,34 @@
   },
   "prob_e109": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "First, the blue button.",
     "Rebooting.",
     "Next, the purple button."
    ],
-   "duration_s": 11.421
+   "duration_s": 12.386
   },
   "prob_e110": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Hit the button labeled purple.",
-    "Alarm.",
+    "Red alarm.",
     "And the blue button."
    ],
-   "duration_s": 7.066
+   "duration_s": 7.759
   },
   "prob_e111": {
    "parts": [
     "Pressure rising.",
     "Press the green button.",
-    "Attention!",
+    "Attention, failure!",
     "Next, the red button."
    ],
-   "duration_s": 5.896
+   "duration_s": 6.591
   },
   "prob_e112": {
    "parts": [
@@ -1362,13 +1362,13 @@
   },
   "prob_e113": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the button labeled red.",
     "Then the yellow button."
    ],
-   "duration_s": 7.19
+   "duration_s": 7.884
   },
   "prob_e114": {
    "parts": [
@@ -1376,46 +1376,46 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the purple button.",
     "Last, the blue button."
    ],
-   "duration_s": 19.114
+   "duration_s": 20.129
   },
   "prob_e115": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Use the yellow button.",
     "Last, the red button."
    ],
-   "duration_s": 10.801
+   "duration_s": 11.766
   },
   "prob_e116": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the green button.",
     "And the button labeled purple."
    ],
-   "duration_s": 7.227
+   "duration_s": 7.92
   },
   "prob_e117": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the button labeled purple.",
     "Plus the button labeled green."
    ],
-   "duration_s": 9.449
+   "duration_s": 9.909
   },
   "prob_e118": {
    "parts": [
@@ -1423,10 +1423,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "First, the button labeled green.",
-    "Alert.",
+    "Alert in terminal.",
     "Then the button labeled purple."
    ],
-   "duration_s": 9.768
+   "duration_s": 10.228
   },
   "prob_e119": {
    "parts": [
@@ -1438,15 +1438,15 @@
   },
   "prob_e120": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Hit the button labeled blue.",
     "Rebooting.",
     "And the red button."
    ],
-   "duration_s": 10.391
+   "duration_s": 11.355
   },
   "prob_e121": {
    "parts": [
@@ -1459,7 +1459,7 @@
   "prob_e122": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1467,16 +1467,16 @@
     "Use the blue button.",
     "Next, the purple button."
    ],
-   "duration_s": 16.071
+   "duration_s": 16.231
   },
   "prob_e123": {
    "parts": [
     "Pressure rising.",
     "Press the button labeled yellow.",
-    "Attention!",
+    "Attention, failure!",
     "Next, the button labeled green."
    ],
-   "duration_s": 6.497
+   "duration_s": 7.192
   },
   "prob_e124": {
    "parts": [
@@ -1484,10 +1484,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Hit the blue button.",
-    "Alert.",
+    "Alert in terminal.",
     "Plus the button labeled red."
    ],
-   "duration_s": 8.891
+   "duration_s": 9.351
   },
   "prob_e125": {
    "parts": [
@@ -1508,7 +1508,7 @@
   "prob_e127": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1516,12 +1516,12 @@
     "Clear station.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 16.596
+   "duration_s": 16.756
   },
   "prob_e128": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1529,7 +1529,7 @@
     "Clear station.",
     "Last, the green button."
    ],
-   "duration_s": 16.295
+   "duration_s": 16.455
   },
   "prob_e129": {
    "parts": [
@@ -1567,7 +1567,7 @@
   "prob_e133": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1575,7 +1575,7 @@
     "First, the button labeled blue.",
     "Then the button labeled red."
    ],
-   "duration_s": 16.556
+   "duration_s": 16.716
   },
   "prob_e134": {
    "parts": [
@@ -1583,23 +1583,23 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Press the green button.",
     "Balance network.",
     "And the button labeled yellow."
    ],
-   "duration_s": 18.876
+   "duration_s": 19.89
   },
   "prob_e135": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Use the purple button.",
     "And the green button."
    ],
-   "duration_s": 6.936
+   "duration_s": 7.63
   },
   "prob_e136": {
    "parts": [
@@ -1615,19 +1615,19 @@
     "Do not press black button.",
     "Transformer broken.",
     "Press the button labeled red.",
-    "Alert.",
+    "Alert in terminal.",
     "Last, the purple button."
    ],
-   "duration_s": 9.52
+   "duration_s": 9.98
   },
   "prob_e138": {
    "parts": [
     "Pressure rising.",
     "First, the blue button.",
-    "Attention!",
+    "Attention, failure!",
     "Last, the purple button."
    ],
-   "duration_s": 6.333
+   "duration_s": 7.028
   },
   "prob_e139": {
    "parts": [
@@ -1635,23 +1635,23 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Hit the red button.",
     "Balance network.",
     "Then the green button."
    ],
-   "duration_s": 18.399
+   "duration_s": 19.413
   },
   "prob_e140": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the button labeled red.",
     "Next, the yellow button."
    ],
-   "duration_s": 7.761
+   "duration_s": 8.455
   },
   "prob_e141": {
    "parts": [
@@ -1659,13 +1659,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the green button.",
     "Balance network.",
     "Plus the blue button."
    ],
-   "duration_s": 18.599
+   "duration_s": 19.613
   },
   "prob_e142": {
    "parts": [
@@ -1678,15 +1678,15 @@
   },
   "prob_e143": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Press the yellow button.",
     "Then the purple button."
    ],
-   "duration_s": 10.45
+   "duration_s": 11.414
   },
   "prob_e144": {
    "parts": [
@@ -1699,7 +1699,7 @@
   "prob_e145": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1707,19 +1707,19 @@
     "Press the green button.",
     "And the button labeled purple."
    ],
-   "duration_s": 15.881
+   "duration_s": 16.041
   },
   "prob_e146": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Tap the blue button.",
     "Rebooting.",
     "Then the yellow button."
    ],
-   "duration_s": 10.265
+   "duration_s": 11.23
   },
   "prob_e147": {
    "parts": [
@@ -1732,24 +1732,24 @@
   },
   "prob_e148": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Press the red button.",
     "Plus the blue button."
    ],
-   "duration_s": 7.061
+   "duration_s": 7.754
   },
   "prob_e149": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "First, the yellow button.",
     "Then the blue button."
    ],
-   "duration_s": 9.111
+   "duration_s": 9.571
   },
   "prob_e150": {
    "parts": [
@@ -1757,36 +1757,36 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the button labeled purple.",
     "Balance network.",
     "And the button labeled green."
    ],
-   "duration_s": 19.075
+   "duration_s": 20.09
   },
   "prob_e151": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "First, the button labeled red.",
     "Plus the red button."
    ],
-   "duration_s": 11.201
+   "duration_s": 12.165
   },
   "prob_e152": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Use the button labeled green.",
     "Next, the green button."
    ],
-   "duration_s": 9.465
+   "duration_s": 9.925
   },
   "prob_e153": {
    "parts": [
@@ -1802,13 +1802,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Hit the red button.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 18.825
+   "duration_s": 19.84
   },
   "prob_e155": {
    "parts": [
@@ -1824,13 +1824,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Hit the red button.",
     "Balance network.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 19.286
+   "duration_s": 20.301
   },
   "prob_e157": {
    "parts": [
@@ -1838,18 +1838,18 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the button labeled purple.",
     "Balance network.",
     "Next, the purple button."
    ],
-   "duration_s": 19.449
+   "duration_s": 20.463
   },
   "prob_e158": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1857,19 +1857,19 @@
     "Clear station.",
     "Plus the purple button."
    ],
-   "duration_s": 15.94
+   "duration_s": 16.1
   },
   "prob_e159": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Use the button labeled blue.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 11.01
+   "duration_s": 11.974
   },
   "prob_e160": {
    "parts": [
@@ -1877,13 +1877,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the button labeled red.",
     "And the blue button."
    ],
-   "duration_s": 18.733
+   "duration_s": 19.748
   },
   "prob_e161": {
    "parts": [
@@ -1891,31 +1891,31 @@
     "Do not press black button.",
     "Transformer broken.",
     "Hit the green button.",
-    "Alert.",
+    "Alert in terminal.",
     "Then the button labeled blue."
    ],
-   "duration_s": 8.838
+   "duration_s": 9.298
   },
   "prob_e162": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "First, the red button.",
     "Rebooting.",
     "Then the button labeled red."
    ],
-   "duration_s": 11.083
+   "duration_s": 12.047
   },
   "prob_e163": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "First, the button labeled red.",
     "Next, the red button."
    ],
-   "duration_s": 6.591
+   "duration_s": 7.286
   },
   "prob_e164": {
    "parts": [
@@ -1923,42 +1923,42 @@
     "Do not press black button.",
     "Transformer broken.",
     "Press the button labeled purple.",
-    "Alert.",
+    "Alert in terminal.",
     "And the yellow button."
    ],
-   "duration_s": 8.963
+   "duration_s": 9.423
   },
   "prob_e165": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Hit the button labeled purple.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 7.63
+   "duration_s": 8.324
   },
   "prob_e166": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Hit the green button.",
     "Next, the red button."
    ],
-   "duration_s": 9.078
+   "duration_s": 9.538
   },
   "prob_e167": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Use the button labeled purple.",
     "Plus the yellow button."
    ],
-   "duration_s": 9.076
+   "duration_s": 9.536
   },
   "prob_e168": {
    "parts": [
@@ -1966,18 +1966,18 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "First, the button labeled green.",
     "Balance network.",
     "Last, the purple button."
    ],
-   "duration_s": 19.906
+   "duration_s": 20.921
   },
   "prob_e169": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -1985,19 +1985,19 @@
     "Clear station.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 16.649
+   "duration_s": 16.809
   },
   "prob_e170": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Hit the button labeled purple.",
     "Rebooting.",
     "Then the button labeled red."
    ],
-   "duration_s": 10.812
+   "duration_s": 11.777
   },
   "prob_e171": {
    "parts": [
@@ -2013,23 +2013,23 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Use the button labeled red.",
     "Balance network.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 19.646
+   "duration_s": 20.661
   },
   "prob_e173": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Press the button labeled blue.",
-    "Alarm.",
+    "Red alarm.",
     "Last, the green button."
    ],
-   "duration_s": 7.801
+   "duration_s": 8.495
   },
   "prob_e174": {
    "parts": [
@@ -2053,10 +2053,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Tap the button labeled yellow.",
-    "Alert.",
+    "Alert in terminal.",
     "Last, the button labeled purple."
    ],
-   "duration_s": 9.77
+   "duration_s": 10.23
   },
   "prob_e177": {
    "parts": [
@@ -2069,7 +2069,7 @@
   "prob_e178": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2077,12 +2077,12 @@
     "Clear station.",
     "Then the button labeled red."
    ],
-   "duration_s": 15.751
+   "duration_s": 15.911
   },
   "prob_e179": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2090,7 +2090,7 @@
     "Hit the blue button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 15.849
+   "duration_s": 16.009
   },
   "prob_e180": {
    "parts": [
@@ -2103,13 +2103,13 @@
   },
   "prob_e181": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Tap the button labeled blue.",
-    "Alarm.",
+    "Red alarm.",
     "Then the blue button."
    ],
-   "duration_s": 7.131
+   "duration_s": 7.824
   },
   "prob_e182": {
    "parts": [
@@ -2122,11 +2122,11 @@
   "prob_e183": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Tap the button labeled red.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 5.999
+   "duration_s": 6.694
   },
   "prob_e184": {
    "parts": [
@@ -2134,13 +2134,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Hit the button labeled purple.",
     "Next, the blue button."
    ],
-   "duration_s": 19.254
+   "duration_s": 20.269
   },
   "prob_e185": {
    "parts": [
@@ -2153,25 +2153,25 @@
   },
   "prob_e186": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Hit the green button.",
     "Last, the red button."
    ],
-   "duration_s": 10.732
+   "duration_s": 11.697
   },
   "prob_e187": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Hit the button labeled red.",
     "Last, the button labeled green."
    ],
-   "duration_s": 7.923
+   "duration_s": 8.617
   },
   "prob_e188": {
    "parts": [
@@ -2185,7 +2185,7 @@
   "prob_e189": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2193,7 +2193,7 @@
     "Clear station.",
     "Next, the yellow button."
    ],
-   "duration_s": 16.365
+   "duration_s": 16.525
   },
   "prob_e190": {
    "parts": [
@@ -2217,10 +2217,10 @@
    "parts": [
     "Pressure rising.",
     "Hit the button labeled green.",
-    "Attention!",
+    "Attention, failure!",
     "Then the button labeled purple."
    ],
-   "duration_s": 5.816
+   "duration_s": 6.511
   },
   "prob_e193": {
    "parts": [
@@ -2245,10 +2245,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "First, the button labeled green.",
-    "Alert.",
+    "Alert in terminal.",
     "Then the red button."
    ],
-   "duration_s": 9.402
+   "duration_s": 9.862
   },
   "prob_e196": {
    "parts": [
@@ -2256,10 +2256,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Tap the button labeled yellow.",
-    "Alert.",
+    "Alert in terminal.",
     "Plus the green button."
    ],
-   "duration_s": 9.062
+   "duration_s": 9.522
   },
   "prob_e197": {
    "parts": [
@@ -2283,25 +2283,25 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Hit the button labeled blue.",
     "And the button labeled purple."
    ],
-   "duration_s": 18.959
+   "duration_s": 19.974
   },
   "prob_e200": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "First, the button labeled blue.",
     "Rebooting.",
     "Last, the button labeled red."
    ],
-   "duration_s": 11.881
+   "duration_s": 12.846
   },
   "prob_e201": {
    "parts": [
@@ -2313,13 +2313,13 @@
   },
   "prob_e202": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Press the button labeled green.",
-    "Alarm.",
+    "Red alarm.",
     "Last, the green button."
    ],
-   "duration_s": 7.841
+   "duration_s": 8.535
   },
   "prob_e203": {
    "parts": [
@@ -2351,66 +2351,66 @@
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "First, the button labeled purple.",
     "Then the button labeled green."
    ],
-   "duration_s": 9.758
+   "duration_s": 10.218
   },
   "prob_e207": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Use the blue button.",
     "Then the button labeled blue."
    ],
-   "duration_s": 10.536
+   "duration_s": 11.501
   },
   "prob_e208": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "First, the button labeled blue.",
     "Then the red button."
    ],
-   "duration_s": 11.051
+   "duration_s": 12.015
   },
   "prob_e209": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Use the button labeled green.",
     "And the purple button."
    ],
-   "duration_s": 5.555
+   "duration_s": 6.25
   },
   "prob_e210": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "First, the green button.",
     "Last, the yellow button."
    ],
-   "duration_s": 8.021
+   "duration_s": 8.715
   },
   "prob_e211": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Tap the blue button.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 10.588
+   "duration_s": 11.552
   },
   "prob_e212": {
    "parts": [
@@ -2418,13 +2418,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the button labeled yellow.",
     "Balance network.",
     "Next, the button labeled red."
    ],
-   "duration_s": 19.627
+   "duration_s": 20.641
   },
   "prob_e213": {
    "parts": [
@@ -2441,37 +2441,37 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the button labeled red.",
     "Balance network.",
     "Then the button labeled blue."
    ],
-   "duration_s": 19.049
+   "duration_s": 20.064
   },
   "prob_e215": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Hit the green button.",
     "Then the red button."
    ],
-   "duration_s": 5.165
+   "duration_s": 5.86
   },
   "prob_e216": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
     "Use the button labeled green.",
-    "Alarm.",
+    "Red alarm.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 8.105
+   "duration_s": 8.798
   },
   "prob_e217": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2479,7 +2479,7 @@
     "Use the blue button.",
     "Next, the red button."
    ],
-   "duration_s": 15.976
+   "duration_s": 16.136
   },
   "prob_e218": {
    "parts": [
@@ -2487,10 +2487,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Press the button labeled purple.",
-    "Alert.",
+    "Alert in terminal.",
     "Then the button labeled blue."
    ],
-   "duration_s": 9.297
+   "duration_s": 9.757
   },
   "prob_e219": {
    "parts": [
@@ -2503,18 +2503,18 @@
   },
   "prob_e220": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Tap the button labeled red.",
     "Then the green button."
    ],
-   "duration_s": 7.191
+   "duration_s": 7.884
   },
   "prob_e221": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2522,28 +2522,28 @@
     "Clear station.",
     "And the yellow button."
    ],
-   "duration_s": 15.831
+   "duration_s": 15.99
   },
   "prob_e222": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the green button.",
     "Then the button labeled green."
    ],
-   "duration_s": 9.003
+   "duration_s": 9.463
   },
   "prob_e223": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "First, the blue button.",
     "Then the red button."
    ],
-   "duration_s": 7.381
+   "duration_s": 8.075
   },
   "prob_e224": {
    "parts": [
@@ -2566,10 +2566,10 @@
    "parts": [
     "Pressure rising.",
     "Hit the button labeled yellow.",
-    "Attention!",
+    "Attention, failure!",
     "Plus the button labeled green."
    ],
-   "duration_s": 5.927
+   "duration_s": 6.622
   },
   "prob_e227": {
    "parts": [
@@ -2582,7 +2582,7 @@
   "prob_e228": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2590,12 +2590,12 @@
     "Clear station.",
     "Last, the button labeled red."
    ],
-   "duration_s": 16.235
+   "duration_s": 16.395
   },
   "prob_e229": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2603,7 +2603,7 @@
     "Use the button labeled green.",
     "Plus the purple button."
    ],
-   "duration_s": 15.985
+   "duration_s": 16.145
   },
   "prob_e230": {
    "parts": [
@@ -2611,13 +2611,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the blue button.",
     "Plus the button labeled green."
    ],
-   "duration_s": 18.975
+   "duration_s": 19.99
   },
   "prob_e231": {
    "parts": [
@@ -2645,15 +2645,15 @@
   },
   "prob_e234": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Press the button labeled red.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 11.072
+   "duration_s": 12.036
   },
   "prob_e235": {
    "parts": [
@@ -2670,29 +2670,29 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Balance network.",
     "Press the button labeled green.",
     "Last, the yellow button."
    ],
-   "duration_s": 19.409
+   "duration_s": 20.423
   },
   "prob_e237": {
    "parts": [
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the button labeled purple.",
     "And the purple button."
    ],
-   "duration_s": 9.007
+   "duration_s": 9.467
   },
   "prob_e238": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2700,7 +2700,7 @@
     "Clear station.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 16.449
+   "duration_s": 16.609
   },
   "prob_e239": {
    "parts": [
@@ -2715,23 +2715,23 @@
     "Overload.",
     "Do not press black button.",
     "Transformer broken.",
-    "Alert.",
+    "Alert in terminal.",
     "Press the yellow button.",
     "And the button labeled blue."
    ],
-   "duration_s": 8.951
+   "duration_s": 9.411
   },
   "prob_t01": {
    "parts": [
-    "Restarting.",
+    "Restarting and Initializing.",
     "Button falling in red sector.",
     "Yellow button broken.",
-    "Maintenance heading.",
+    "Maintenance heading later.",
     "Rebooting.",
     "Hit the purple button.",
     "Then the button labeled green."
    ],
-   "duration_s": 10.582
+   "duration_s": 11.546
   },
   "prob_t02": {
    "parts": [
@@ -2739,10 +2739,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Tap the button labeled red.",
-    "Alert.",
+    "Alert in terminal.",
     "Then the button labeled purple."
    ],
-   "duration_s": 9.193
+   "duration_s": 9.653
   },
   "prob_t03": {
    "parts": [
@@ -2756,15 +2756,15 @@
    "parts": [
     "Pressure rising.",
     "Hit the blue button.",
-    "Attention!",
+    "Attention, failure!",
     "Then the button labeled blue."
    ],
-   "duration_s": 5.431
+   "duration_s": 6.126
   },
   "prob_t05": {
    "parts": [
     "Attention, yellow button jammed.",
-    "Button stuck, alert.",
+    "Red button stuck, alert.",
     "Incorrect levels climbing.",
     "Control room rerouting power from red sector.",
     "Keep blue button clear while reset.",
@@ -2772,17 +2772,17 @@
     "Press the button labeled purple.",
     "Next, the yellow button."
    ],
-   "duration_s": 16.475
+   "duration_s": 16.635
   },
   "prob_t06": {
    "parts": [
-    "Malfunction.",
+    "Transformer malfunction.",
     "Do not touch white button.",
-    "Alarm.",
+    "Red alarm.",
     "Hit the button labeled yellow.",
     "And the button labeled red."
    ],
-   "duration_s": 7.361
+   "duration_s": 8.055
   },
   "prob_t07": {
    "parts": [
@@ -2815,13 +2815,13 @@
     "Purple button unstable.",
     "Buttons in green bay are broken, careful.",
     "Operators report red warning buttons.",
-    "We are switching secondary button.",
+    "We are switching secondary button, initializing.",
     "Wait for frequency button to settle in yellow bay.",
     "Tap the blue button.",
     "Balance network.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 18.933
+   "duration_s": 19.948
   },
   "prob_t11": {
    "parts": [
@@ -2829,10 +2829,10 @@
     "Do not press black button.",
     "Transformer broken.",
     "Use the button labeled green.",
-    "Alert.",
+    "Alert in terminal.",
     "Next, the button labeled blue."
    ],
-   "duration_s": 9.744
+   "duration_s": 10.204
   },
   "prob_t12": {
    "parts": [
@@ -2846,19 +2846,19 @@
    "parts": [
     "Pressure rising.",
     "Hit the green button.",
-    "Attention!",
+    "Attention, failure!",
     "Then the red button."
    ],
-   "duration_s": 5.165
+   "duration_s": 5.86
   },
   "prob_t14": {
    "parts": [
     "Pressure rising.",
-    "Attention!",
+    "Attention, failure!",
     "Use the button labeled blue.",
     "And the green button."
    ],
-   "duration_s": 5.47
+   "duration_s": 6.165
   }
  }
 }
