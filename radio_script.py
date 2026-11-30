@@ -119,25 +119,25 @@ FILLER = {"en": [
 # so participants cannot predict when the short commands will arrive at the end.
 # ---------------------------------------------------------------------------
 INCIDENTS = {"en": [
-        ("Red alert!",),
-        ("Pressure rising.", "Button stuck."),
-        ("Button jammed.", "Do not touch the white button.", "Flow is starting."),
-        ("Blue transformer is overloaded.", "Do not press the black button.",
-         "Do not switch cyan button.", "Dropping volts."),
-        ("Green steam leak in the north pipe.", "Button is falling in the red sector.",
-         "Sensors on the yellow monitor show a sharp drop.", "Maintenance is heading to sector four.",
-         "Seal that section."),
-        ("Attention, the yellow button is jammed.",
-         "The red drive button is straining under heavy load.",
-         "Dust levels are climbing in purple walkway.",
-         "Control room button is rerouting power from the green line.",
-         "Keep the blue button clear while we reset.", "Clear station."),
-        ("Voltage is dropping on the blue main line.",
-         "The purple button is unstable.",
-         "Auxiliary buttons in the green bay are broken.",
+        ("Alert!",),
+        ("Pressure rising.", "Attention!"),
+        ("Malfunction.", "Do not touch white button.", "Alarm."),
+        ("Overload.", "Do not press black button.",
+         "Transformer broken.", "Alert."),
+        ("Restarting.", "Button falling in red sector.",
+         "Yellow button broken.", "Maintenance heading.",
+         "Rebooting."),
+        ("Attention, yellow button jammed.",
+         "Button stuck, alert.",
+         "Incorrect levels climbing.",
+         "Control room rerouting power from red sector.",
+         "Keep blue button clear while reset.", "Clear station."),
+        ("Voltage dropping on blue sector.",
+         "Purple button unstable.",
+         "Buttons in green bay are broken, careful.",
          "Operators report red warning buttons.",
-         "We are switching the secondary button.",
-         "Wait for the frequency button to settle.", "Balance the network."),
+         "We are switching secondary button.",
+         "Wait for frequency button to settle in yellow bay.", "Balance network."),
         ("Green generator overheating!", "Yellow exhaust sensor high."),
     ]}
 
@@ -145,9 +145,9 @@ INCIDENTS = {"en": [
 # Reactions after a problem (short)
 # ---------------------------------------------------------------------------
 FEEDBACK = {"en": {
-        "solved": ["Fixed.", "Stable again.", "Good, solved."],
-        "wrong": ["Wrong button!", "No, system damaged.", "Wrong move!"],
-        "timeout": ["Too late, power lost.", "Time's up!"],
+        "solved": ["Fixed.", "Stable.", "Good."],
+        "wrong": ["Wrong button!", "Incorrect.", "Wrong!"],
+        "timeout": ["Too late.", "Time's up!"],
     }}
 
 # ---------------------------------------------------------------------------
