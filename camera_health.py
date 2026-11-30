@@ -15,6 +15,8 @@ import time
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 EVENT_LOG = os.path.join(BASE_DIR, "logs", "camera_events.csv")
 
+USB_CHECK = False                 # True = measure the USB bandwidth at every camera start (XIMEA test transfer).
+                                  # OFF: with it (and the limit) the MC050 opened but delivered no frames (error 10).
 BANDWIDTH_LIMIT_PERCENT = 0       # 0 = no bandwidth limit (default). With a limit (e.g. 90 = 90 % of the measured
                                   # bandwidth) the MC050 opened but never delivered a frame (XIMEA error 10), so it is off.
 USB2_BELOW_MBIT = 1000            # less than this available = the camera runs at USB 2 speed
