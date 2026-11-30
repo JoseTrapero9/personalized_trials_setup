@@ -3,8 +3,8 @@
  "voice": "Microsoft David Desktop - English (United States)",
  "voice_source": "desktop",
  "rate": 2,
- "script_hash": "3303b2072f07",
- "generated": "2026-11-27 10:31:28",
+ "script_hash": "31526a67071c",
+ "generated": "2026-11-30 08:52:48",
  "clips": {
   "filler_00": {
    "parts": [
@@ -188,20 +188,20 @@
   },
   "prob_e000": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the green button.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 4.518
+   "duration_s": 4.243
   },
   "prob_e001": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the button labeled purple.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Plus the purple button."
    ],
-   "duration_s": 7.171
+   "duration_s": 5.86
   },
   "prob_e002": {
    "parts": [
@@ -214,66 +214,66 @@
   },
   "prob_e003": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Tap the green button.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 7.558
+   "duration_s": 6.247
   },
   "prob_e004": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Press the button labeled yellow.",
     "Clear station.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 19.447
+   "duration_s": 18.641
   },
   "prob_e005": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Hit the button labeled blue.",
     "Then the purple button."
    ],
-   "duration_s": 11.064
+   "duration_s": 10.468
   },
   "prob_e006": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Tap the button labeled purple.",
     "Clear station.",
     "Next, the button labeled red."
    ],
-   "duration_s": 19.741
+   "duration_s": 18.935
   },
   "prob_e007": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the button labeled blue.",
     "Plus the button labeled green."
    ],
-   "duration_s": 4.746
+   "duration_s": 4.471
   },
   "prob_e008": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "First, the yellow button.",
     "Next, the button labeled red."
    ],
-   "duration_s": 8.113
+   "duration_s": 6.802
   },
   "prob_e009": {
    "parts": [
@@ -301,45 +301,45 @@
   },
   "prob_e011": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Use the blue button.",
     "Next, the button labeled blue."
    ],
-   "duration_s": 7.523
+   "duration_s": 6.212
   },
   "prob_e012": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Tap the red button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 7.18
+   "duration_s": 5.869
   },
   "prob_e013": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Hit the red button.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 11.189
+   "duration_s": 10.592
   },
   "prob_e014": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Tap the purple button.",
     "Clear station.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 19.084
+   "duration_s": 18.278
   },
   "prob_e015": {
    "parts": [
@@ -367,11 +367,11 @@
   },
   "prob_e017": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the blue button.",
     "And the yellow button."
    ],
-   "duration_s": 4.495
+   "duration_s": 4.22
   },
   "prob_e018": {
    "parts": [
@@ -384,96 +384,96 @@
   },
   "prob_e019": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Hit the yellow button.",
     "Next, the button labeled green."
    ],
-   "duration_s": 9.097
+   "duration_s": 8.164
   },
   "prob_e020": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Hit the button labeled red.",
     "Plus the green button."
    ],
-   "duration_s": 11.169
+   "duration_s": 10.573
   },
   "prob_e021": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Use the yellow button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Next, the button labeled green."
    ],
-   "duration_s": 11.695
+   "duration_s": 11.099
   },
   "prob_e022": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Tap the green button.",
     "Last, the yellow button."
    ],
-   "duration_s": 19.148
+   "duration_s": 18.342
   },
   "prob_e023": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "First, the red button.",
     "Next, the green button."
    ],
-   "duration_s": 19.676
+   "duration_s": 18.87
   },
   "prob_e024": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Use the button labeled purple.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Last, the blue button."
    ],
-   "duration_s": 7.522
+   "duration_s": 6.211
   },
   "prob_e025": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Press the yellow button.",
     "And the button labeled yellow."
    ],
-   "duration_s": 7.107
+   "duration_s": 5.796
   },
   "prob_e026": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the blue button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the button labeled purple."
    ],
-   "duration_s": 6.932
+   "duration_s": 5.621
   },
   "prob_e027": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the red button.",
     "Then the purple button."
    ],
-   "duration_s": 4.609
+   "duration_s": 4.334
   },
   "prob_e028": {
    "parts": [
@@ -489,13 +489,13 @@
   },
   "prob_e029": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the blue button.",
     "And the button labeled red."
    ],
-   "duration_s": 8.482
+   "duration_s": 7.549
   },
   "prob_e030": {
    "parts": [
@@ -519,12 +519,12 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Tap the button labeled red.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 11.526
+   "duration_s": 10.929
   },
   "prob_e033": {
    "parts": [
@@ -548,123 +548,123 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Tap the button labeled green.",
     "Last, the blue button."
    ],
-   "duration_s": 11.605
+   "duration_s": 11.009
   },
   "prob_e036": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the red button.",
     "Then the blue button."
    ],
-   "duration_s": 8.226
+   "duration_s": 7.293
   },
   "prob_e037": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the button labeled red.",
     "Next, the button labeled green."
    ],
-   "duration_s": 5.156
+   "duration_s": 4.881
   },
   "prob_e038": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "First, the button labeled blue.",
     "Plus the red button."
    ],
-   "duration_s": 11.729
+   "duration_s": 11.133
   },
   "prob_e039": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "First, the button labeled green.",
     "Next, the yellow button."
    ],
-   "duration_s": 12.244
+   "duration_s": 11.648
   },
   "prob_e040": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Use the red button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Plus the blue button."
    ],
-   "duration_s": 6.776
+   "duration_s": 5.465
   },
   "prob_e041": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Press the button labeled green.",
     "Last, the purple button."
    ],
-   "duration_s": 19.541
+   "duration_s": 18.735
   },
   "prob_e042": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Press the button labeled purple.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Last, the blue button."
    ],
-   "duration_s": 9.177
+   "duration_s": 8.244
   },
   "prob_e043": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the button labeled purple.",
     "Plus the red button."
    ],
-   "duration_s": 22.368
+   "duration_s": 19.006
   },
   "prob_e044": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled green.",
     "Last, the button labeled yellow."
    ],
-   "duration_s": 5.176
+   "duration_s": 4.901
   },
   "prob_e045": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the blue button.",
     "And the button labeled green."
    ],
-   "duration_s": 4.171
+   "duration_s": 3.896
   },
   "prob_e046": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the blue button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the purple button."
    ],
-   "duration_s": 6.656
+   "duration_s": 5.345
   },
   "prob_e047": {
    "parts": [
@@ -677,45 +677,45 @@
   },
   "prob_e048": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Press the red button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Plus the purple button."
    ],
-   "duration_s": 8.556
+   "duration_s": 7.623
   },
   "prob_e049": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the button labeled purple.",
     "Plus the button labeled green."
    ],
-   "duration_s": 11.676
+   "duration_s": 11.08
   },
   "prob_e050": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the green button.",
     "Next, the blue button."
    ],
-   "duration_s": 4.495
+   "duration_s": 4.22
   },
   "prob_e051": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Hit the green button.",
     "Then the yellow button."
    ],
-   "duration_s": 18.537
+   "duration_s": 17.731
   },
   "prob_e052": {
    "parts": [
@@ -752,115 +752,115 @@
   },
   "prob_e055": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "First, the blue button.",
     "Last, the button labeled purple."
    ],
-   "duration_s": 8.084
+   "duration_s": 6.773
   },
   "prob_e056": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Hit the green button.",
     "And the red button."
    ],
-   "duration_s": 18.443
+   "duration_s": 17.637
   },
   "prob_e057": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "First, the button labeled blue.",
     "And the button labeled green."
    ],
-   "duration_s": 11.876
+   "duration_s": 11.28
   },
   "prob_e058": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Use the button labeled blue.",
     "Balance the network.",
     "Last, the button labeled green."
    ],
-   "duration_s": 22.926
+   "duration_s": 19.563
   },
   "prob_e059": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Use the button labeled blue.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 11.977
+   "duration_s": 11.381
   },
   "prob_e060": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Hit the button labeled purple.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Last, the green button."
    ],
-   "duration_s": 9.079
+   "duration_s": 8.159
   },
   "prob_e061": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Use the green button.",
     "And the button labeled yellow."
    ],
-   "duration_s": 22.156
+   "duration_s": 18.793
   },
   "prob_e062": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Press the purple button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 11.868
+   "duration_s": 11.272
   },
   "prob_e063": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Use the purple button.",
     "Next, the red button."
    ],
-   "duration_s": 11.421
+   "duration_s": 10.824
   },
   "prob_e064": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the purple button.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 5.078
+   "duration_s": 4.803
   },
   "prob_e065": {
    "parts": [
@@ -876,12 +876,12 @@
   },
   "prob_e066": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Tap the purple button.",
     "Plus the button labeled red."
    ],
-   "duration_s": 7.2
+   "duration_s": 5.889
   },
   "prob_e067": {
    "parts": [
@@ -897,25 +897,25 @@
   },
   "prob_e068": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the blue button.",
     "Plus the button labeled red."
    ],
-   "duration_s": 4.328
+   "duration_s": 4.053
   },
   "prob_e069": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the button labeled purple.",
     "Last, the green button."
    ],
-   "duration_s": 22.804
+   "duration_s": 19.441
   },
   "prob_e070": {
    "parts": [
@@ -933,12 +933,12 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the button labeled green.",
     "Then the green button."
    ],
-   "duration_s": 11.214
+   "duration_s": 10.618
   },
   "prob_e072": {
    "parts": [
@@ -953,53 +953,53 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Use the green button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 11.324
+   "duration_s": 10.727
   },
   "prob_e074": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "First, the red button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Next, the purple button."
    ],
-   "duration_s": 7.871
+   "duration_s": 6.56
   },
   "prob_e075": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Hit the green button.",
     "Balance the network.",
     "And the purple button."
    ],
-   "duration_s": 21.804
+   "duration_s": 18.442
   },
   "prob_e076": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the purple button.",
     "Last, the blue button."
    ],
-   "duration_s": 4.5
+   "duration_s": 4.225
   },
   "prob_e077": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Press the blue button.",
     "Then the button labeled purple."
    ],
-   "duration_s": 8.667
+   "duration_s": 7.734
   },
   "prob_e078": {
    "parts": [
@@ -1024,65 +1024,65 @@
   },
   "prob_e080": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the blue button.",
     "Plus the purple button."
    ],
-   "duration_s": 4.274
+   "duration_s": 3.999
   },
   "prob_e081": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the button labeled purple.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 5.788
+   "duration_s": 5.513
   },
   "prob_e082": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Tap the green button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Next, the button labeled blue."
    ],
-   "duration_s": 7.598
+   "duration_s": 6.287
   },
   "prob_e083": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Hit the green button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "And the purple button."
    ],
-   "duration_s": 8.247
+   "duration_s": 7.314
   },
   "prob_e084": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Hit the yellow button.",
     "Last, the button labeled red."
    ],
-   "duration_s": 22.593
+   "duration_s": 19.231
   },
   "prob_e085": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Press the button labeled green.",
     "Clear station.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 19.295
+   "duration_s": 18.488
   },
   "prob_e086": {
    "parts": [
@@ -1099,40 +1099,40 @@
   "prob_e087": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Tap the button labeled yellow.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 22.643
+   "duration_s": 19.281
   },
   "prob_e088": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Tap the yellow button.",
     "Then the button labeled green."
    ],
-   "duration_s": 11.149
+   "duration_s": 10.553
   },
   "prob_e089": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Use the blue button.",
     "Clear station.",
     "Last, the green button."
    ],
-   "duration_s": 19.066
+   "duration_s": 18.26
   },
   "prob_e090": {
    "parts": [
@@ -1145,29 +1145,29 @@
   },
   "prob_e091": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the button labeled blue.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 5.293
+   "duration_s": 5.018
   },
   "prob_e092": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Tap the purple button.",
     "Last, the button labeled red."
    ],
-   "duration_s": 7.582
+   "duration_s": 6.271
   },
   "prob_e093": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Use the button labeled green.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 7.452
+   "duration_s": 6.141
   },
   "prob_e094": {
    "parts": [
@@ -1183,11 +1183,11 @@
   },
   "prob_e095": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled yellow.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 5.227
+   "duration_s": 4.952
   },
   "prob_e096": {
    "parts": [
@@ -1204,16 +1204,16 @@
   "prob_e097": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Hit the green button.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 22.235
+   "duration_s": 18.873
   },
   "prob_e098": {
    "parts": [
@@ -1226,82 +1226,82 @@
   },
   "prob_e099": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Press the yellow button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 19.166
+   "duration_s": 18.36
   },
   "prob_e100": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Tap the button labeled red.",
     "Next, the red button."
    ],
-   "duration_s": 11.626
+   "duration_s": 11.029
   },
   "prob_e101": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the button labeled green.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the purple button."
    ],
-   "duration_s": 7.006
+   "duration_s": 5.695
   },
   "prob_e102": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the button labeled blue.",
     "Then the purple button."
    ],
-   "duration_s": 4.287
+   "duration_s": 4.012
   },
   "prob_e103": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the yellow button.",
     "Plus the red button."
    ],
-   "duration_s": 4.168
+   "duration_s": 3.893
   },
   "prob_e104": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the button labeled red.",
     "And the yellow button."
    ],
-   "duration_s": 4.34
+   "duration_s": 4.065
   },
   "prob_e105": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Use the red button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "And the purple button."
    ],
-   "duration_s": 10.8
+   "duration_s": 10.203
   },
   "prob_e106": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Hit the purple button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "And the green button."
    ],
-   "duration_s": 10.775
+   "duration_s": 10.178
   },
   "prob_e107": {
    "parts": [
@@ -1314,11 +1314,11 @@
   },
   "prob_e108": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled green.",
     "Then the green button."
    ],
-   "duration_s": 4.352
+   "duration_s": 4.078
   },
   "prob_e109": {
    "parts": [
@@ -1334,22 +1334,22 @@
   },
   "prob_e110": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Hit the button labeled purple.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "And the blue button."
    ],
-   "duration_s": 8.446
+   "duration_s": 7.513
   },
   "prob_e111": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Press the green button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Next, the red button."
    ],
-   "duration_s": 7.362
+   "duration_s": 6.051
   },
   "prob_e112": {
    "parts": [
@@ -1362,27 +1362,27 @@
   },
   "prob_e113": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the button labeled red.",
     "Then the yellow button."
    ],
-   "duration_s": 8.571
+   "duration_s": 7.638
   },
   "prob_e114": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the purple button.",
     "Last, the blue button."
    ],
-   "duration_s": 22.48
+   "duration_s": 19.117
   },
   "prob_e115": {
    "parts": [
@@ -1398,43 +1398,43 @@
   },
   "prob_e116": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the green button.",
     "And the button labeled purple."
    ],
-   "duration_s": 8.607
+   "duration_s": 7.674
   },
   "prob_e117": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the button labeled purple.",
     "Plus the button labeled green."
    ],
-   "duration_s": 11.676
+   "duration_s": 11.08
   },
   "prob_e118": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "First, the button labeled green.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Then the button labeled purple."
    ],
-   "duration_s": 11.995
+   "duration_s": 11.399
   },
   "prob_e119": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the purple button.",
     "Then the button labeled blue."
    ],
-   "duration_s": 4.944
+   "duration_s": 4.67
   },
   "prob_e120": {
    "parts": [
@@ -1450,102 +1450,102 @@
   },
   "prob_e121": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the yellow button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 4.458
+   "duration_s": 4.183
   },
   "prob_e122": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Use the blue button.",
     "Next, the purple button."
    ],
-   "duration_s": 19.163
+   "duration_s": 18.357
   },
   "prob_e123": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Press the button labeled yellow.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Next, the button labeled green."
    ],
-   "duration_s": 7.963
+   "duration_s": 6.652
   },
   "prob_e124": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Hit the blue button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Plus the button labeled red."
    ],
-   "duration_s": 11.119
+   "duration_s": 10.522
   },
   "prob_e125": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the green button.",
     "And the button labeled red."
    ],
-   "duration_s": 4.287
+   "duration_s": 4.012
   },
   "prob_e126": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the yellow button.",
     "Last, the purple button."
    ],
-   "duration_s": 4.639
+   "duration_s": 4.364
   },
   "prob_e127": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Use the button labeled yellow.",
     "Clear station.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 19.69
+   "duration_s": 18.883
   },
   "prob_e128": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Use the button labeled red.",
     "Clear station.",
     "Last, the green button."
    ],
-   "duration_s": 19.376
+   "duration_s": 18.569
   },
   "prob_e129": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the purple button.",
     "Then the button labeled blue."
    ],
-   "duration_s": 4.394
+   "duration_s": 4.12
   },
   "prob_e130": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the button labeled purple.",
     "And the button labeled red."
    ],
-   "duration_s": 4.659
+   "duration_s": 4.384
   },
   "prob_e131": {
    "parts": [
@@ -1558,114 +1558,114 @@
   },
   "prob_e132": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the button labeled purple.",
     "Plus the blue button."
    ],
-   "duration_s": 4.524
+   "duration_s": 4.249
   },
   "prob_e133": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "First, the button labeled blue.",
     "Then the button labeled red."
    ],
-   "duration_s": 19.649
+   "duration_s": 18.843
   },
   "prob_e134": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Press the green button.",
     "Balance the network.",
     "And the button labeled yellow."
    ],
-   "duration_s": 22.241
+   "duration_s": 18.878
   },
   "prob_e135": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Use the purple button.",
     "And the green button."
    ],
-   "duration_s": 8.316
+   "duration_s": 7.384
   },
   "prob_e136": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the red button.",
     "Next, the green button."
    ],
-   "duration_s": 4.52
+   "duration_s": 4.245
   },
   "prob_e137": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Press the button labeled red.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Last, the purple button."
    ],
-   "duration_s": 11.747
+   "duration_s": 11.151
   },
   "prob_e138": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "First, the blue button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Last, the purple button."
    ],
-   "duration_s": 7.799
+   "duration_s": 6.488
   },
   "prob_e139": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Hit the red button.",
     "Balance the network.",
     "Then the green button."
    ],
-   "duration_s": 21.764
+   "duration_s": 18.401
   },
   "prob_e140": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the button labeled red.",
     "Next, the yellow button."
    ],
-   "duration_s": 9.141
+   "duration_s": 8.209
   },
   "prob_e141": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the green button.",
     "Balance the network.",
     "Plus the blue button."
    ],
-   "duration_s": 21.964
+   "duration_s": 18.601
   },
   "prob_e142": {
    "parts": [
@@ -1690,24 +1690,24 @@
   },
   "prob_e144": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the green button.",
     "Plus the button labeled red."
    ],
-   "duration_s": 4.393
+   "duration_s": 4.118
   },
   "prob_e145": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Press the green button.",
     "And the button labeled purple."
    ],
-   "duration_s": 18.974
+   "duration_s": 18.168
   },
   "prob_e146": {
    "parts": [
@@ -1732,38 +1732,38 @@
   },
   "prob_e148": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Press the red button.",
     "Plus the blue button."
    ],
-   "duration_s": 8.441
+   "duration_s": 7.509
   },
   "prob_e149": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "First, the yellow button.",
     "Then the blue button."
    ],
-   "duration_s": 11.338
+   "duration_s": 10.742
   },
   "prob_e150": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the button labeled purple.",
     "Balance the network.",
     "And the button labeled green."
    ],
-   "duration_s": 22.44
+   "duration_s": 19.078
   },
   "prob_e151": {
    "parts": [
@@ -1781,83 +1781,83 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Use the button labeled green.",
     "Next, the green button."
    ],
-   "duration_s": 11.692
+   "duration_s": 11.096
   },
   "prob_e153": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the button labeled red.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 5.646
+   "duration_s": 5.371
   },
   "prob_e154": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Hit the red button.",
     "Plus the button labeled blue."
    ],
-   "duration_s": 22.19
+   "duration_s": 18.828
   },
   "prob_e155": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the purple button.",
     "Then the yellow button."
    ],
-   "duration_s": 4.034
+   "duration_s": 3.759
   },
   "prob_e156": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Hit the red button.",
     "Balance the network.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 22.652
+   "duration_s": 19.289
   },
   "prob_e157": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the button labeled purple.",
     "Balance the network.",
     "Next, the purple button."
    ],
-   "duration_s": 22.814
+   "duration_s": 19.452
   },
   "prob_e158": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Hit the button labeled purple.",
     "Clear station.",
     "Plus the purple button."
    ],
-   "duration_s": 19.033
+   "duration_s": 18.227
   },
   "prob_e159": {
    "parts": [
@@ -1874,27 +1874,27 @@
   "prob_e160": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the button labeled red.",
     "And the blue button."
    ],
-   "duration_s": 22.098
+   "duration_s": 18.736
   },
   "prob_e161": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Hit the green button.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Then the button labeled blue."
    ],
-   "duration_s": 11.065
+   "duration_s": 10.468
   },
   "prob_e162": {
    "parts": [
@@ -1910,82 +1910,82 @@
   },
   "prob_e163": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "First, the button labeled red.",
     "Next, the red button."
    ],
-   "duration_s": 8.057
+   "duration_s": 6.746
   },
   "prob_e164": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Press the button labeled purple.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "And the yellow button."
    ],
-   "duration_s": 11.19
+   "duration_s": 10.594
   },
   "prob_e165": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Hit the button labeled purple.",
     "Plus the button labeled yellow."
    ],
-   "duration_s": 9.01
+   "duration_s": 8.078
   },
   "prob_e166": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Hit the green button.",
     "Next, the red button."
    ],
-   "duration_s": 11.306
+   "duration_s": 10.709
   },
   "prob_e167": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Use the button labeled purple.",
     "Plus the yellow button."
    ],
-   "duration_s": 11.303
+   "duration_s": 10.707
   },
   "prob_e168": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "First, the button labeled green.",
     "Balance the network.",
     "Last, the purple button."
    ],
-   "duration_s": 23.272
+   "duration_s": 19.909
   },
   "prob_e169": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Tap the button labeled blue.",
     "Clear station.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 19.742
+   "duration_s": 18.935
   },
   "prob_e170": {
    "parts": [
@@ -2001,96 +2001,96 @@
   },
   "prob_e171": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the red button.",
     "Then the button labeled purple."
    ],
-   "duration_s": 4.345
+   "duration_s": 4.07
   },
   "prob_e172": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Use the button labeled red.",
     "Balance the network.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 23.011
+   "duration_s": 19.649
   },
   "prob_e173": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Press the button labeled blue.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Last, the green button."
    ],
-   "duration_s": 9.169
+   "duration_s": 8.249
   },
   "prob_e174": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the yellow button.",
     "Next, the button labeled purple."
    ],
-   "duration_s": 5.496
+   "duration_s": 5.221
   },
   "prob_e175": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the button labeled red.",
     "Plus the button labeled green."
    ],
-   "duration_s": 5.281
+   "duration_s": 5.006
   },
   "prob_e176": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Tap the button labeled yellow.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Last, the button labeled purple."
    ],
-   "duration_s": 11.998
+   "duration_s": 11.401
   },
   "prob_e177": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled blue.",
     "And the button labeled purple."
    ],
-   "duration_s": 4.588
+   "duration_s": 4.313
   },
   "prob_e178": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Hit the purple button.",
     "Clear station.",
     "Then the button labeled red."
    ],
-   "duration_s": 18.845
+   "duration_s": 18.038
   },
   "prob_e179": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Hit the blue button.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 18.942
+   "duration_s": 18.136
   },
   "prob_e180": {
    "parts": [
@@ -2103,44 +2103,44 @@
   },
   "prob_e181": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Tap the button labeled blue.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Then the blue button."
    ],
-   "duration_s": 8.511
+   "duration_s": 7.578
   },
   "prob_e182": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the purple button.",
     "Plus the yellow button."
    ],
-   "duration_s": 4.178
+   "duration_s": 3.903
   },
   "prob_e183": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Tap the button labeled red.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 7.465
+   "duration_s": 6.154
   },
   "prob_e184": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Hit the button labeled purple.",
     "Next, the blue button."
    ],
-   "duration_s": 22.62
+   "duration_s": 19.257
   },
   "prob_e185": {
    "parts": [
@@ -2165,13 +2165,13 @@
   },
   "prob_e187": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Hit the button labeled red.",
     "Last, the button labeled green."
    ],
-   "duration_s": 9.303
+   "duration_s": 8.371
   },
   "prob_e188": {
    "parts": [
@@ -2184,16 +2184,16 @@
   },
   "prob_e189": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Use the button labeled green.",
     "Clear station.",
     "Next, the yellow button."
    ],
-   "duration_s": 19.458
+   "duration_s": 18.652
   },
   "prob_e190": {
    "parts": [
@@ -2215,20 +2215,20 @@
   },
   "prob_e192": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the button labeled green.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the button labeled purple."
    ],
-   "duration_s": 7.282
+   "duration_s": 5.971
   },
   "prob_e193": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the purple button.",
     "Last, the button labeled blue."
    ],
-   "duration_s": 4.836
+   "duration_s": 4.561
   },
   "prob_e194": {
    "parts": [
@@ -2243,53 +2243,53 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "First, the button labeled green.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Then the red button."
    ],
-   "duration_s": 11.629
+   "duration_s": 11.033
   },
   "prob_e196": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Tap the button labeled yellow.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Plus the green button."
    ],
-   "duration_s": 11.289
+   "duration_s": 10.693
   },
   "prob_e197": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled red.",
     "Then the button labeled yellow."
    ],
-   "duration_s": 4.626
+   "duration_s": 4.351
   },
   "prob_e198": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the button labeled red.",
     "Last, the yellow button."
    ],
-   "duration_s": 4.919
+   "duration_s": 4.644
   },
   "prob_e199": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Hit the button labeled blue.",
     "And the button labeled purple."
    ],
-   "duration_s": 22.324
+   "duration_s": 18.962
   },
   "prob_e200": {
    "parts": [
@@ -2305,29 +2305,29 @@
   },
   "prob_e201": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the button labeled yellow.",
     "Next, the green button."
    ],
-   "duration_s": 4.915
+   "duration_s": 4.64
   },
   "prob_e202": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Press the button labeled green.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Last, the green button."
    ],
-   "duration_s": 9.209
+   "duration_s": 8.289
   },
   "prob_e203": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the yellow button.",
     "Then the button labeled green."
    ],
-   "duration_s": 4.349
+   "duration_s": 4.074
   },
   "prob_e204": {
    "parts": [
@@ -2340,22 +2340,22 @@
   },
   "prob_e205": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the blue button.",
     "Next, the button labeled green."
    ],
-   "duration_s": 4.784
+   "duration_s": 4.509
   },
   "prob_e206": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "First, the button labeled purple.",
     "Then the button labeled green."
    ],
-   "duration_s": 11.985
+   "duration_s": 11.389
   },
   "prob_e207": {
    "parts": [
@@ -2383,22 +2383,22 @@
   },
   "prob_e209": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Use the button labeled green.",
     "And the purple button."
    ],
-   "duration_s": 7.021
+   "duration_s": 5.71
   },
   "prob_e210": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "First, the green button.",
     "Last, the yellow button."
    ],
-   "duration_s": 9.401
+   "duration_s": 8.469
   },
   "prob_e211": {
    "parts": [
@@ -2415,16 +2415,16 @@
   "prob_e212": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the button labeled yellow.",
     "Balance the network.",
     "Next, the button labeled red."
    ],
-   "duration_s": 22.992
+   "duration_s": 19.629
   },
   "prob_e213": {
    "parts": [
@@ -2438,59 +2438,59 @@
   "prob_e214": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the button labeled red.",
     "Balance the network.",
     "Then the button labeled blue."
    ],
-   "duration_s": 22.414
+   "duration_s": 19.052
   },
   "prob_e215": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Hit the green button.",
     "Then the red button."
    ],
-   "duration_s": 6.631
+   "duration_s": 5.32
   },
   "prob_e216": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
     "Use the button labeled green.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 9.485
+   "duration_s": 8.552
   },
   "prob_e217": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Use the blue button.",
     "Next, the red button."
    ],
-   "duration_s": 19.069
+   "duration_s": 18.263
   },
   "prob_e218": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Press the button labeled purple.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Then the button labeled blue."
    ],
-   "duration_s": 11.525
+   "duration_s": 10.928
   },
   "prob_e219": {
    "parts": [
@@ -2503,47 +2503,47 @@
   },
   "prob_e220": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Tap the button labeled red.",
     "Then the green button."
    ],
-   "duration_s": 8.571
+   "duration_s": 7.638
   },
   "prob_e221": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Press the button labeled green.",
     "Clear station.",
     "And the yellow button."
    ],
-   "duration_s": 18.924
+   "duration_s": 18.117
   },
   "prob_e222": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the green button.",
     "Then the button labeled green."
    ],
-   "duration_s": 11.23
+   "duration_s": 10.634
   },
   "prob_e223": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "First, the blue button.",
     "Then the red button."
    ],
-   "duration_s": 8.762
+   "duration_s": 7.829
   },
   "prob_e224": {
    "parts": [
@@ -2556,92 +2556,92 @@
   },
   "prob_e225": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the yellow button.",
     "Last, the button labeled red."
    ],
-   "duration_s": 4.934
+   "duration_s": 4.659
   },
   "prob_e226": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the button labeled yellow.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Plus the button labeled green."
    ],
-   "duration_s": 7.393
+   "duration_s": 6.082
   },
   "prob_e227": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the button labeled blue.",
     "And the blue button."
    ],
-   "duration_s": 4.119
+   "duration_s": 3.844
   },
   "prob_e228": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Use the blue button.",
     "Clear station.",
     "Last, the button labeled red."
    ],
-   "duration_s": 19.329
+   "duration_s": 18.522
   },
   "prob_e229": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Use the button labeled green.",
     "Plus the purple button."
    ],
-   "duration_s": 19.078
+   "duration_s": 18.272
   },
   "prob_e230": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the blue button.",
     "Plus the button labeled green."
    ],
-   "duration_s": 22.34
+   "duration_s": 18.978
   },
   "prob_e231": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Use the green button.",
     "Last, the button labeled purple."
    ],
-   "duration_s": 4.917
+   "duration_s": 4.642
   },
   "prob_e232": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the green button.",
     "Next, the button labeled green."
    ],
-   "duration_s": 5.456
+   "duration_s": 5.181
   },
   "prob_e233": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "First, the red button.",
     "Last, the green button."
    ],
-   "duration_s": 5.099
+   "duration_s": 4.825
   },
   "prob_e234": {
    "parts": [
@@ -2667,59 +2667,59 @@
   "prob_e236": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Balance the network.",
     "Press the button labeled green.",
     "Last, the yellow button."
    ],
-   "duration_s": 22.774
+   "duration_s": 19.411
   },
   "prob_e237": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the button labeled purple.",
     "And the purple button."
    ],
-   "duration_s": 11.235
+   "duration_s": 10.638
   },
   "prob_e238": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Tap the purple button.",
     "Clear station.",
     "Next, the button labeled yellow."
    ],
-   "duration_s": 19.542
+   "duration_s": 18.735
   },
   "prob_e239": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the button labeled green.",
     "And the button labeled purple."
    ],
-   "duration_s": 4.7
+   "duration_s": 4.425
   },
   "prob_t00": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
-    "Shed the green load now.",
+    "Do not switch cyan button.",
+    "Dropping volts.",
     "Press the yellow button.",
     "And the button labeled blue."
    ],
-   "duration_s": 11.179
+   "duration_s": 10.582
   },
   "prob_t01": {
    "parts": [
@@ -2737,60 +2737,60 @@
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Tap the button labeled red.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Then the button labeled purple."
    ],
-   "duration_s": 11.42
+   "duration_s": 10.824
   },
   "prob_t03": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the green button.",
     "Plus the yellow button."
    ],
-   "duration_s": 4.133
+   "duration_s": 3.858
   },
   "prob_t04": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the blue button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the button labeled blue."
    ],
-   "duration_s": 6.897
+   "duration_s": 5.586
   },
   "prob_t05": {
    "parts": [
-    "Attention, the yellow button is jammed near the blue gate.",
+    "Attention, the yellow button is jammed.",
     "The red drive button is straining under heavy load.",
-    "Dust levels are climbing along the purple walkway.",
+    "Dust levels are climbing in purple walkway.",
     "Control room button is rerouting power from the green line.",
     "Keep the blue button clear while we reset.",
     "Clear station.",
     "Press the button labeled purple.",
     "Next, the yellow button."
    ],
-   "duration_s": 19.568
+   "duration_s": 18.762
   },
   "prob_t06": {
    "parts": [
-    "Yellow cooling button stopped.",
+    "Button jammed.",
     "Do not touch the white button.",
-    "Backup flow is starting.",
+    "Flow is starting.",
     "Hit the button labeled yellow.",
     "And the button labeled red."
    ],
-   "duration_s": 8.742
+   "duration_s": 7.809
   },
   "prob_t07": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Tap the button labeled blue.",
     "Next, the red button."
    ],
-   "duration_s": 4.835
+   "duration_s": 4.56
   },
   "prob_t08": {
    "parts": [
@@ -2803,62 +2803,62 @@
   },
   "prob_t09": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Hit the green button.",
     "Plus the yellow button."
    ],
-   "duration_s": 4.133
+   "duration_s": 3.858
   },
   "prob_t10": {
    "parts": [
     "Voltage is dropping on the blue main line.",
-    "The purple button is unstable and flickering.",
-    "Auxiliary buttons in the green bay are clicking repeatedly.",
-    "Operators report red warning buttons in the yellow corridor.",
-    "We are switching the secondary button to manual hold.",
-    "Wait for the frequency button to settle before closing the breaker.",
+    "The purple button is unstable.",
+    "Auxiliary buttons in the green bay are broken.",
+    "Operators report red warning buttons.",
+    "We are switching the secondary button.",
+    "Wait for the frequency button to settle.",
     "Tap the blue button.",
     "Balance the network.",
     "Plus the button labeled purple."
    ],
-   "duration_s": 22.298
+   "duration_s": 18.936
   },
   "prob_t11": {
    "parts": [
     "Blue transformer is overloaded.",
     "Do not press the black button.",
-    "Check the purple gauge on the green panel.",
+    "Do not switch cyan button.",
     "Use the button labeled green.",
-    "Shed the green load now.",
+    "Dropping volts.",
     "Next, the button labeled blue."
    ],
-   "duration_s": 11.971
+   "duration_s": 11.375
   },
   "prob_t12": {
    "parts": [
-    "Red switch alert!",
+    "Red alert!",
     "Press the purple button.",
     "And the red button."
    ],
-   "duration_s": 4.099
+   "duration_s": 3.824
   },
   "prob_t13": {
    "parts": [
-    "Boiler two pressure is rising.",
+    "Pressure rising.",
     "Hit the green button.",
-    "The yellow relief button is stuck.",
+    "Button stuck.",
     "Then the red button."
    ],
-   "duration_s": 6.631
+   "duration_s": 5.32
   },
   "prob_t14": {
    "parts": [
-    "Boiler two pressure is rising.",
-    "The yellow relief button is stuck.",
+    "Pressure rising.",
+    "Button stuck.",
     "Use the button labeled blue.",
     "And the green button."
    ],
-   "duration_s": 6.936
+   "duration_s": 5.625
   }
  }
 }
