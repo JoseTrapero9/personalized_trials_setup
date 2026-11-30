@@ -1044,9 +1044,10 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
                 cam.set_param("framerate", float(fps))
             except Exception:
                 pass
-            try:                                      # USB speed report + bandwidth limit (camera_health.py)
-                from camera_health import usb_check
-                usb_check(cam, fps, say)
+            try:                                      # optional USB check (camera_health.USB_CHECK, off by default)
+                from camera_health import USB_CHECK, usb_check
+                if USB_CHECK:
+                    usb_check(cam, fps, say)
             except Exception as e:
                 say(f"USB check failed: {e}")
             cam.start_acquisition()
@@ -1169,6 +1170,9 @@ class XimeaProcessCamera:
                     finally:
                         self.lock.release()
                 if frame is not None:
+                    if not getattr(self, "_size_printed", False):
+                        print(f"[CAMERA] frames: {frame.shape[1]}x{frame.shape[0]}")
+                        self._size_printed = True
                     if self.lost_at is not None:
                         log_event(self.preset.get("name_match", "camera"), "restored", now - self.lost_at,
                                   restarts=self.restarts)
