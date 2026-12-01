@@ -982,18 +982,6 @@ CAMERA_FRAME_TIMEOUT_MS = 1000     # camera process: wait this long for one fram
 CAMERA_RESTART_SECONDS = 3.0       # no frame this long -> the camera process is killed and started again
 CAMERA_OPEN_SECONDS = 20.0         # time a new camera process gets to deliver its first frame
 CAMERA_BUFFER_BYTES = 64 * 1024 * 1024
-CAMERA_HALF_HEIGHT = True          # model camera sends half the rows (less USB data / colour conversion); each frame is
-                                   # stretched back to the old size in the camera process, so the model, the saved areas
-                                   # and the videos see the same image size as before. --full-res turns it off.
-# ways to halve the height on the camera, tried in this order (binning keeps more light / detail than decimation)
-HALF_HEIGHT_ATTEMPTS = [
-    [("binning_selector", "XI_BIN_SELECT_SENSOR"), ("binning_vertical", 2)],
-    [("binning_selector", "XI_BIN_SELECT_DEVICE_FPGA"), ("binning_vertical", 2)],
-    [("decimation_selector", "XI_DEC_SELECT_SENSOR"), ("decimation_vertical", 2)],
-    [("decimation_selector", "XI_DEC_SELECT_DEVICE_FPGA"), ("decimation_vertical", 2)],
-    [("binning_vertical", 2)],
-    [("decimation_vertical", 2)],
-]
 CAMERA_RELEASE_SECONDS = 1.5       # pause between killing a stuck camera process and opening the camera again
 
 
@@ -1021,38 +1009,6 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
         say(f"CAMERA: XIMEA API not found ({e})")
         return
 
-    stretch = [1]                         # >1: rows halved on the camera, frames stretched back by this factor
-    if preset.get("half_height"):
-        import cv2                            # loaded now: the first frame must not wait for it (loss limit 3 s)
-
-    def half_height(cam):
-        """Halve the rows on the camera, keeping the width. Returns the stretch factor (1 = not possible)."""
-        try:
-            w0, h0 = int(cam.get_param("width")), int(cam.get_param("height"))
-        except Exception as e:
-            say(f"INFO lower resolution not possible (size unknown: {e}) - full resolution")
-            return 1
-        last = "no method accepted"
-        for steps in HALF_HEIGHT_ATTEMPTS:
-            try:
-                for k, v in steps:
-                    cam.set_param(k, v)
-                w1, h1 = int(cam.get_param("width")), int(cam.get_param("height"))
-                if w1 == w0 and h1 < h0:
-                    say(f"INFO lower resolution: camera sends {w1}x{h1} instead of {w0}x{h0} "
-                        f"({', '.join(f'{k}={v}' for k, v in steps)}); frames stretched back to {w0}x{h0}")
-                    return max(2, round(h0 / h1))
-                last = f"{steps[-1][0]} gave {w1}x{h1}"
-                cam.set_param(steps[-1][0], 1)            # not what we want: undo
-            except Exception as e:
-                last = f"{steps[-1][0]}: {e}"
-                try:
-                    cam.set_param(steps[-1][0], 1)
-                except Exception:
-                    pass
-        say(f"INFO lower resolution not accepted by the camera ({last}) - full resolution")
-        return 1
-
     def open_camera():
         probe = xiapi.Camera()
         for i in range(probe.get_number_devices()):
@@ -1078,8 +1034,6 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
                         cam.set_param("downsampling", "XI_DWN_2x2")
                     except Exception:
                         pass
-            if preset.get("half_height"):
-                stretch[0] = half_height(cam)
             cam.set_exposure(preset["exposure"])
             cam.set_gain(preset["gain"])
             cam.set_gammaY(preset["gammaY"])
@@ -1117,8 +1071,6 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
             say(f"CAMERA: no frames (XIMEA error {getattr(err, 'status', '?')})")
             continue
         frame = np.ascontiguousarray(img.get_image_data_numpy())
-        if stretch[0] > 1:                    # back to the old frame size (model, areas, videos unchanged)
-            frame = cv2.resize(frame, (frame.shape[1], frame.shape[0] * stretch[0]), interpolation=cv2.INTER_LINEAR)
         if frame.ndim == 2:
             frame = frame[:, :, None]
         if frame.nbytes > shm.size:
@@ -1195,8 +1147,6 @@ class XimeaProcessCamera:
                     if msg.startswith("OPENED"):
                         print(f"[CAMERA] {msg[7:]} opened")
                         self.opened = now
-                    elif msg.startswith("INFO "):          # information, not an error
-                        print(f"[CAMERA] {msg[5:]}")
                     elif msg.startswith("USB "):           # link report, not an error
                         print(f"[CAMERA] {msg[4:]}")
                         self.usb_info = msg[4:]
@@ -1284,7 +1234,7 @@ class CameraModel:
     is known - and returns the detections in full-frame coordinates. No drawing here."""
 
     def __init__(self, webcam=None, exposure=None, fps=None, roi=ROI_ENABLED, roi_scale=ROI_SCALE,
-                 recalibrate=False, half_height=CAMERA_HALF_HEIGHT):
+                 recalibrate=False):
         import torch
         from ultralytics import YOLO
         from live_test import CONFIDENCE, FPS_XIMEA, MC050_PRESET, MODEL_PATH
@@ -1305,7 +1255,6 @@ class CameraModel:
         if not any(str(n).lower() == STATION_LABEL for n in self.model.names.values()):
             print(f"[WARN] The model has no '{STATION_LABEL}' class - the whole image is used.")
         preset = dict(MC050_PRESET)
-        preset["half_height"] = half_height
         if exposure:
             preset["exposure"] = int(exposure)
         fps = float(fps or FPS_XIMEA)
@@ -2012,7 +1961,7 @@ class FreezeWatch:
 # ---------------------------------------------------------------------------
 def make_camera(args):
     return CameraModel(args.webcam, exposure=args.exposure, fps=args.fps, roi=not args.no_roi, roi_scale=args.roi_scale,
-                       recalibrate=args.recalibrate, half_height=CAMERA_HALF_HEIGHT and not args.full_res)
+                       recalibrate=args.recalibrate)
 
 
 def make_recorder(args, camera, send, mode):
@@ -2147,8 +2096,6 @@ def main():
                     help="detail of the station area for the model: 1 = as trained, <1 faster, >1 finer")
     ap.add_argument("--exposure", type=int, metavar="US", help="camera exposure in microseconds (default: live_test.py)")
     ap.add_argument("--fps", type=float, help="camera frame rate (default: live_test.py)")
-    ap.add_argument("--full-res", action="store_true",
-                    help="camera sends all rows (as before). Default: half the rows on the camera, stretched back")
     ap.add_argument("--tray-gone", type=float, default=TRAY_GONE_SECONDS,
                     help="seconds without any tray (and no hand at the station) before the round is evaluated "
                          "(default 1.5; a tray seen being carried away counts after 0.4 s)")
