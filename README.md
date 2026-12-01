@@ -243,10 +243,7 @@ python live_evaluator.py --predict-only   # never send verdicts, only predict an
 python live_evaluator.py --subject 3 --condition audio   # started after the GUI setup screen
 python live_evaluator.py --record gui     # record each condition itself (no recorder PC)
 python live_evaluator.py --record off --record-fps 25   # no video / other video frame rate
-python live_evaluator.py --full-res          # camera sends all rows (see below)
 ```
-
-**Lower camera resolution (to reduce camera drop-outs).** The model camera halves its rows on the camera (vertical 2x binning, or decimation if binning is not accepted): half the USB data and colour conversion. Each frame is stretched back to the old size (1232x2056) in the camera process, so the model, the saved station areas and the videos see the same image size. The console says which method the camera accepted (`[CAMERA] lower resolution: ...`) or that it stays at full resolution. `--full-res` = as before.
 
 **Video of the evaluator camera (for the VLM).** The evaluator records its camera to
 `recordings/sXX_<condition>_mc050_<date_time>.mp4` (30 fps, `--record-fps` to change). By default
