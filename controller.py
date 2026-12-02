@@ -106,7 +106,6 @@ class paradigmcontroller(QWidget):
             self.evaluator_link = EvaluatorLink(parent=self)
             self.evaluator_link.verdict_received.connect(self.dual_task_screen.remote_verdict)
             self.evaluator_link.result_received.connect(self.dual_task_screen.remote_practice_result)
-            self.evaluator_link.camera_lost_received.connect(self.dual_task_screen.remote_camera_lost)
             self.evaluator_link.battery_received.connect(self.dual_task_screen.remote_battery_cue)
             self.evaluator_link.connection_changed.connect(self._evaluator_connection)
             self.evaluator_link.start()

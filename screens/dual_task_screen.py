@@ -505,21 +505,6 @@ class DualTaskScreen(QWidget):
             return
         self.record_evaluation(is_correct, source="camera")
 
-    def remote_camera_lost(self, round_number: int):
-        """The camera PC lost its camera during this round and could not judge the tray: logged as camera_lost,
-        no points, no handover feedback (a wrong 'incorrect' would mislead the participant)."""
-        if round_number != self.current_round or self.evaluated:
-            return
-        self.evaluated = True
-        self.assembly_status = "camera_lost"
-        send_marker(f"Assembly_Not_Judged_Camera_Lost_Round_{round_number}")
-        if self.feedback_wanted is not None and self.feedback_wanted[0] == round_number:
-            self.feedback_wanted = None
-        if self.pending_log is not None:
-            self.pending_log["assembly_status"] = self.assembly_status
-            self._write_csv_row(self.pending_log)
-            self.pending_log = None
-
     def remote_practice_result(self, round_number: int, is_correct: bool):
         """Training result from the camera PC: only used for the feedback at the handover (no points, no log)."""
         if not state.training_active or round_number != self.current_round:

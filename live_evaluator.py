@@ -465,7 +465,8 @@ class ParadigmTracker:
 
     def set_camera_state(self, ok, restarts):
         """Called by the model loop: are frames arriving, how often was the camera restarted. A round during which
-        the camera was lost is marked (camera_dropout)."""
+        the camera was lost is marked (camera_dropout column of the CSV, for the analysis). The round itself just
+        continues: as soon as the camera is back it sees the tray again and evaluates as usual."""
         self.camera_ok, self.camera_restarts = ok, restarts
         rec = self.round
         if rec is not None and rec.active and (not ok or restarts > rec.cam_restarts_at_start):
@@ -487,17 +488,6 @@ class ParadigmTracker:
         slots = tuple(slots) if slots is not None else self._final_slots(rec)
         marks = [s is not None and s == e for s, e in zip(slots, rec.expected)]
         rec.final_slots = slots
-        if rec.camera_dropout and not all(marks) and any(s is None for s in slots):
-            # the camera was lost during this round and a slot was never seen: the tray cannot be judged.
-            # No verdict instead of a wrong "incorrect" (the GUI then gives no feedback / no points for it).
-            rec.verdict = "camera_lost"
-            if rec.row is not None:
-                self.table[rec.row].update(marks=marks, result="camera lost")
-            self.send(f"Eval_NoVerdict_Round_{rec.number}_camera_lost_Slots_{fmt_slots(slots)}"
-                      f"_Expected_{fmt_slots(rec.expected)}_Trigger_{trigger}")
-            self._note(f"Round {rec.number}: NOT JUDGED - the camera was lost during the round and saw only "
-                       f"{fmt_slots(slots)}")
-            return
         rec.verdict = "correct" if all(marks) else "incorrect"
         self.prev_final = slots
         if rec.row is not None:
