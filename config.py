@@ -31,7 +31,7 @@ DIFFICULTY_PORT = 50001
 # Timing / Dual-Task / Training Configuration
 # ---------------------------------------------------------------------------
 MAX_ROUNDS_PER_CONDITION = 7    # Fixed 8 battery rounds per condition for equal data
-TRAINING_ROUNDS = 4             # Practice rounds per training block
+TRAINING_ROUNDS = 3             # Practice rounds per training block
 # Training = one short block per condition, always in this order (not randomised). Before every block a slide
 # explains that block's feedback cues.
 TRAINING_CONDITIONS = ["baseline", "audio", "audio_haptic", "haptic"]
