@@ -245,6 +245,10 @@ python live_evaluator.py --record gui     # record each condition itself (no rec
 python live_evaluator.py --record off --record-fps 25   # no video / other video frame rate
 ```
 
+**Camera resolution (`--downsample`).** The model camera runs at 4x4 downsampling by default: 616x514, a quarter of the data of the former 2x2 (1232x1028), at the same 30 fps, to reduce the drop-outs. It uses the same camera parameter as 2x2 (binning, or skipping if binning is refused); if the camera refuses 4x4 it falls back to exactly the 2x2 setup. The model loses almost nothing (it shrinks the station area to ~390 px anyway); the evaluator videos are 616x514. Saved station areas are scaled to the new size. Console: `[CAMERA] downsampling ...` and `[CAMERA] frames: WxH`. `--downsample 2` = as before.
+
+**Camera drop-outs during a round.** While the model camera is lost (`CAMERA LOST`, about 6-8 s until it is back) the round simply stays open: as soon as frames arrive again the camera sees the tray, batteries placed meanwhile get their cues and the round is evaluated as usual (all correct / tray left). Markers `Eval_Camera_Lost[_Round_<r>]` / `Eval_Camera_Restored_After_<s>s` mark every drop-out in the recording; the evaluator CSV has a `camera_dropout` column per round (for the analysis). The camera process runs at above-normal priority (Windows).
+
 **Video of the evaluator camera (for the VLM).** The evaluator records its camera to
 `recordings/sXX_<condition>_mc050_<date_time>.mp4` (30 fps, `--record-fps` to change). By default
 (`--record sync`) it records every GUI condition and uses the same `<date_time>` as `ximea_recorder.py` on the

@@ -253,6 +253,8 @@ class RoundRecord:
         self.final_slots = None
         self.gui_status = ""
         self.gui_source = ""
+        self.cam_restarts_at_start = 0      # camera drop-outs: restart counter when the round began ...
+        self.camera_dropout = False         # ... and whether the camera was lost at any moment of the round
 
 
 class ParadigmTracker:
@@ -288,6 +290,8 @@ class ParadigmTracker:
         self.camera_detail = ""         # e.g. "tray off the station", "STATION NOT FOUND"
         self.frame_time = None          # time.monotonic() of the frame being processed (for the latency stamp)
         self.on_verdict = None          # optional callback(round_record) after correct / incorrect
+        self.camera_ok = True           # frames are arriving (Pipeline.set_camera_state)
+        self.camera_restarts = 0
         if subject and condition:
             self._load_answer_key_for(subject, condition)
 
@@ -412,6 +416,8 @@ class ParadigmTracker:
         self._finish_round()
         rec = RoundRecord(number, ts, duration)
         rec.target_sum, rec.instruction = target_sum, instruction
+        rec.cam_restarts_at_start = self.camera_restarts
+        rec.camera_dropout = not self.camera_ok
         self.round = rec
         self._candidate, self._candidate_count = None, 0
 
@@ -456,6 +462,15 @@ class ParadigmTracker:
         hand is at the station), else the last whole-tray reading. A slot seen empty for a while is empty."""
         stable = tuple(rec.stable_slots) if rec.stable_slots else EMPTY
         return tuple(cued if cued is not None else seen for cued, seen in zip(rec.slot_cued, stable))
+
+    def set_camera_state(self, ok, restarts):
+        """Called by the model loop: are frames arriving, how often was the camera restarted. A round during which
+        the camera was lost is marked (camera_dropout column of the CSV, for the analysis). The round itself just
+        continues: as soon as the camera is back it sees the tray again and evaluates as usual."""
+        self.camera_ok, self.camera_restarts = ok, restarts
+        rec = self.round
+        if rec is not None and rec.active and (not ok or restarts > rec.cam_restarts_at_start):
+            rec.camera_dropout = True
 
     def evaluate(self, trigger, ts=None, slots=None):
         """Final verdict of the active round. Slots not seen count as wrong. slots: what to judge
@@ -644,7 +659,7 @@ class ParadigmTracker:
                             "expected_source", "read_slots", "read_sum", "verdict", "trigger", "eval_s",
                             "first_correct_s", "first_deliver_s", "deliver_count", "handover_s",
                             "correct_before_deliver", "overtime", "point", "gui_status", "gui_source",
-                            "battery_cues"])
+                            "battery_cues", "camera_dropout"])
             w.writerow([
                 self.subject, self.condition, rec.number, rec.target_sum, rec.instruction,
                 fmt_slots(rec.expected), rec.expected_source, fmt_slots(rec.final_slots),
@@ -654,6 +669,7 @@ class ParadigmTracker:
                 rec.first_correct is not None and (first_deliver is None or rec.first_correct <= first_deliver),
                 rec.overtime, rec.point, rec.gui_status, rec.gui_source,
                 " | ".join(f"{t}s slot{k} {c} {'correct' if ok else 'incorrect'}" for t, k, c, ok in rec.cues),
+                rec.camera_dropout,
             ])
 
     def close(self):
@@ -982,7 +998,11 @@ CAMERA_FRAME_TIMEOUT_MS = 1000     # camera process: wait this long for one fram
 CAMERA_RESTART_SECONDS = 3.0       # no frame this long -> the camera process is killed and started again
 CAMERA_OPEN_SECONDS = 20.0         # time a new camera process gets to deliver its first frame
 CAMERA_BUFFER_BYTES = 64 * 1024 * 1024
-CAMERA_RELEASE_SECONDS = 1.5       # pause between killing a stuck camera process and opening the camera again
+CAMERA_DOWNSAMPLE = 4              # model camera: 4 = 4x4 binning (616x514, a quarter of the data of 2x2) to reduce
+                                   # the drop-outs; the model loses almost nothing (it shrinks the station area to
+                                   # ~390 px anyway). If the camera refuses 4x4 it uses 2x2 (1232x1028) as before.
+                                   # --downsample 2 = as before.
+CAMERA_RELEASE_SECONDS = 0.5       # pause between killing a stuck camera process and opening the camera again
 
 
 def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status_q):
@@ -996,6 +1016,12 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
     from multiprocessing import shared_memory
     sys.path[:] = sys_path
     shm = shared_memory.SharedMemory(name=shm_name)
+    if sys.platform == "win32":                 # the camera before the model / video encoding when the CPU is busy
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x8000)  # ABOVE_NORMAL
+        except Exception:
+            pass
 
     def say(text):
         try:
@@ -1026,14 +1052,28 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
             except Exception:
                 pass
             if preset.get("binning", False):
-                try:
-                    cam.set_param("downsampling_type", "XI_BINNING")
-                    cam.set_param("downsampling", "XI_DWN_2x2")
-                except Exception:
+                factor = int(preset.get("downsample", 2))
+                applied = None
+                if factor != 2:                   # stronger downsampling through the SAME parameter as 2x2
+                    for dtype in ("XI_BINNING", "XI_SKIPPING"):
+                        try:
+                            cam.set_param("downsampling_type", dtype)
+                            cam.set_param("downsampling", f"XI_DWN_{factor}x{factor}")
+                            applied = f"{factor}x{factor} {dtype[3:].lower()}"
+                            break
+                        except Exception:
+                            pass
+                if applied is None:               # exactly the original 2x2 setup
                     try:
+                        cam.set_param("downsampling_type", "XI_BINNING")
                         cam.set_param("downsampling", "XI_DWN_2x2")
                     except Exception:
-                        pass
+                        try:
+                            cam.set_param("downsampling", "XI_DWN_2x2")
+                        except Exception:
+                            pass
+                    applied = "2x2" + (f" ({factor}x{factor} not accepted by the camera)" if factor != 2 else "")
+                say(f"INFO downsampling {applied}")
             cam.set_exposure(preset["exposure"])
             cam.set_gain(preset["gain"])
             cam.set_gammaY(preset["gammaY"])
@@ -1147,6 +1187,8 @@ class XimeaProcessCamera:
                     if msg.startswith("OPENED"):
                         print(f"[CAMERA] {msg[7:]} opened")
                         self.opened = now
+                    elif msg.startswith("INFO "):          # information, not an error
+                        print(f"[CAMERA] {msg[5:]}")
                     elif msg.startswith("USB "):           # link report, not an error
                         print(f"[CAMERA] {msg[4:]}")
                         self.usb_info = msg[4:]
@@ -1234,7 +1276,7 @@ class CameraModel:
     is known - and returns the detections in full-frame coordinates. No drawing here."""
 
     def __init__(self, webcam=None, exposure=None, fps=None, roi=ROI_ENABLED, roi_scale=ROI_SCALE,
-                 recalibrate=False):
+                 recalibrate=False, downsample=CAMERA_DOWNSAMPLE):
         import torch
         from ultralytics import YOLO
         from live_test import CONFIDENCE, FPS_XIMEA, MC050_PRESET, MODEL_PATH
@@ -1255,6 +1297,7 @@ class CameraModel:
         if not any(str(n).lower() == STATION_LABEL for n in self.model.names.values()):
             print(f"[WARN] The model has no '{STATION_LABEL}' class - the whole image is used.")
         preset = dict(MC050_PRESET)
+        preset["downsample"] = downsample
         if exposure:
             preset["exposure"] = int(exposure)
         fps = float(fps or FPS_XIMEA)
@@ -1372,9 +1415,15 @@ class CameraModel:
             self.frame_size = (frame.shape[1], frame.shape[0])
             if self._saved is not None:
                 station, area, size, how = self._saved
+                sx, sy = self.frame_size[0] / size[0], self.frame_size[1] / size[1]
                 if tuple(size) == self.frame_size:
                     self.set_areas(station=station, model_area=area, how="file")
                     print(f"[AREA] loaded from {os.path.basename(AREA_FILE)} ({how}). C = measure again.")
+                elif abs(sx - sy) < 0.02:         # same picture, other resolution (e.g. 2x2 <-> 4x4): scale the areas
+                    sc = lambda b: tuple(round(v * (sx if i % 2 == 0 else sy), 1) for i, v in enumerate(b))
+                    self.set_areas(station=sc(station), model_area=tuple(int(v) for v in sc(area)),
+                                   how=f"scaled from {size[0]}x{size[1]}")
+                    print("[AREA] check the areas in the window (A / E to redraw, C = measure again)")
                 else:
                     print(f"[AREA] saved areas are for {size[0]}x{size[1]} frames, the camera gives "
                           f"{self.frame_size[0]}x{self.frame_size[1]}: measuring again")
@@ -1414,11 +1463,36 @@ class Pipeline(threading.Thread):
         self.fps = 0.0
         self.model_ms = 0.0
         self.error = ""
+        self._cam_ok = None
+        self._lost_at = None
+
+    def _camera_state(self):
+        """Pass the camera state to the tracker; Eval_Camera_Lost / _Restored markers on the evaluator stream
+        (LabRecorder records them with everything else)."""
+        cam = getattr(self.camera, "cam", None)
+        ok = not getattr(cam, "status", "")
+        restarts = getattr(cam, "restarts", 0)
+        with self.lock:
+            self.tracker.set_camera_state(ok, restarts)
+            if ok != self._cam_ok:
+                now = time.monotonic()
+                if self._cam_ok is None:
+                    pass                                   # program start: nothing to report
+                elif not ok:
+                    self._lost_at = now
+                    rnd = self.tracker.round
+                    self.tracker.send("Eval_Camera_Lost" + (f"_Round_{rnd.number}" if rnd and rnd.active else ""))
+                elif self._lost_at is None:
+                    self.tracker.send("Eval_Camera_Ready")      # first frames after the program started
+                else:
+                    self.tracker.send(f"Eval_Camera_Restored_After_{now - self._lost_at:.1f}s")
+                self._cam_ok = ok
 
     def run(self):
         count, t_fps = 0, time.monotonic()
         while self.running:
             try:
+                self._camera_state()
                 if self.before is not None:
                     with self.lock:
                         self.before()                    # GUI markers, "deliver"
@@ -1961,7 +2035,7 @@ class FreezeWatch:
 # ---------------------------------------------------------------------------
 def make_camera(args):
     return CameraModel(args.webcam, exposure=args.exposure, fps=args.fps, roi=not args.no_roi, roi_scale=args.roi_scale,
-                       recalibrate=args.recalibrate)
+                       recalibrate=args.recalibrate, downsample=args.downsample)
 
 
 def make_recorder(args, camera, send, mode):
@@ -2096,6 +2170,8 @@ def main():
                     help="detail of the station area for the model: 1 = as trained, <1 faster, >1 finer")
     ap.add_argument("--exposure", type=int, metavar="US", help="camera exposure in microseconds (default: live_test.py)")
     ap.add_argument("--fps", type=float, help="camera frame rate (default: live_test.py)")
+    ap.add_argument("--downsample", type=int, default=CAMERA_DOWNSAMPLE, choices=(2, 3, 4),
+                    help="camera resolution: 4 = 616x514 (default, a quarter of the data), 2 = 1232x1028 (as before)")
     ap.add_argument("--tray-gone", type=float, default=TRAY_GONE_SECONDS,
                     help="seconds without any tray (and no hand at the station) before the round is evaluated "
                          "(default 1.5; a tray seen being carried away counts after 0.4 s)")
