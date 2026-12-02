@@ -245,6 +245,10 @@ python live_evaluator.py --record gui     # record each condition itself (no rec
 python live_evaluator.py --record off --record-fps 25   # no video / other video frame rate
 ```
 
+**Camera resolution: crop + shrink.** To reduce the camera drop-outs the model camera sends only the **work area** (sensor ROI = the saved model area + 30 % margin; about half the pixels) and every frame is **shrunk to half size on the PC** right after it arrives (1232x1028 -> 616x514), before the model and the video. The cropped picture is put back at its place in a black 616x514 frame, so the model, the saved station areas (scaled automatically) and the videos keep the same coordinates; the evaluator videos show only the work area. 30 fps as before. Console: `[CAMERA] crop: camera sends only the work area (...)` and `[CAMERA] frames: 616x514`. If the camera refuses the crop, the whole view is used. No crop without saved areas or with `--recalibrate` (after moving the camera: start once with `--recalibrate`, then normally). `--no-crop` = whole view, `--shrink 1` = full size. The MC050CG-SY-UB refuses 4x4 downsampling, so it stays at 2x2 (`--downsample 4` tries again).
+
+**Camera drop-outs during a round.** While the model camera is lost (`CAMERA LOST`, about 6-8 s until it is back) the round simply stays open: as soon as frames arrive again the camera sees the tray, batteries placed meanwhile get their cues and the round is evaluated as usual (all correct / tray left). Markers `Eval_Camera_Lost[_Round_<r>]` / `Eval_Camera_Restored_After_<s>s` mark every drop-out in the recording; the evaluator CSV has a `camera_dropout` column per round (for the analysis). The camera process runs at above-normal priority (Windows).
+
 **Video of the evaluator camera (for the VLM).** The evaluator records its camera to
 `recordings/sXX_<condition>_mc050_<date_time>.mp4` (30 fps, `--record-fps` to change). By default
 (`--record sync`) it records every GUI condition and uses the same `<date_time>` as `ximea_recorder.py` on the
