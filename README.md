@@ -245,6 +245,8 @@ python live_evaluator.py --record gui     # record each condition itself (no rec
 python live_evaluator.py --record off --record-fps 25   # no video / other video frame rate
 ```
 
+**Camera resolution (`--downsample`).** The model camera runs at 4x4 downsampling by default: 616x514, a quarter of the data of the former 2x2 (1232x1028), at the same 30 fps, to reduce the drop-outs. It uses the same camera parameter as 2x2 (binning, or skipping if binning is refused); if the camera refuses 4x4 it falls back to exactly the 2x2 setup. The model loses almost nothing (it shrinks the station area to ~390 px anyway); the evaluator videos are 616x514. Saved station areas are scaled to the new size. Console: `[CAMERA] downsampling ...` and `[CAMERA] frames: WxH`. `--downsample 2` = as before.
+
 **Camera drop-outs during a round.** If the model camera is lost during a round (`CAMERA LOST`, about 6 s until it is back) and a slot was never seen, the round is **not judged** instead of counted as incorrect: `Eval_NoVerdict_Round_<r>_camera_lost_...`. The GUI logs it as `assembly_status = camera_lost`, gives no feedback and no points (marker `Assembly_Not_Judged_Camera_Lost_Round_<r>`). A wrong battery the camera did see still counts as incorrect. Markers `Eval_Camera_Lost[_Round_<r>]` / `Eval_Camera_Restored_After_<s>s` mark every drop-out in the recording; the evaluator CSV has a `camera_dropout` column per round. The camera process runs at above-normal priority (Windows).
 
 **Video of the evaluator camera (for the VLM).** The evaluator records its camera to

@@ -1008,6 +1008,10 @@ CAMERA_FRAME_TIMEOUT_MS = 1000     # camera process: wait this long for one fram
 CAMERA_RESTART_SECONDS = 3.0       # no frame this long -> the camera process is killed and started again
 CAMERA_OPEN_SECONDS = 20.0         # time a new camera process gets to deliver its first frame
 CAMERA_BUFFER_BYTES = 64 * 1024 * 1024
+CAMERA_DOWNSAMPLE = 4              # model camera: 4 = 4x4 binning (616x514, a quarter of the data of 2x2) to reduce
+                                   # the drop-outs; the model loses almost nothing (it shrinks the station area to
+                                   # ~390 px anyway). If the camera refuses 4x4 it uses 2x2 (1232x1028) as before.
+                                   # --downsample 2 = as before.
 CAMERA_RELEASE_SECONDS = 0.5       # pause between killing a stuck camera process and opening the camera again
 
 
@@ -1058,14 +1062,28 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
             except Exception:
                 pass
             if preset.get("binning", False):
-                try:
-                    cam.set_param("downsampling_type", "XI_BINNING")
-                    cam.set_param("downsampling", "XI_DWN_2x2")
-                except Exception:
+                factor = int(preset.get("downsample", 2))
+                applied = None
+                if factor != 2:                   # stronger downsampling through the SAME parameter as 2x2
+                    for dtype in ("XI_BINNING", "XI_SKIPPING"):
+                        try:
+                            cam.set_param("downsampling_type", dtype)
+                            cam.set_param("downsampling", f"XI_DWN_{factor}x{factor}")
+                            applied = f"{factor}x{factor} {dtype[3:].lower()}"
+                            break
+                        except Exception:
+                            pass
+                if applied is None:               # exactly the original 2x2 setup
                     try:
+                        cam.set_param("downsampling_type", "XI_BINNING")
                         cam.set_param("downsampling", "XI_DWN_2x2")
                     except Exception:
-                        pass
+                        try:
+                            cam.set_param("downsampling", "XI_DWN_2x2")
+                        except Exception:
+                            pass
+                    applied = "2x2" + (f" ({factor}x{factor} not accepted by the camera)" if factor != 2 else "")
+                say(f"INFO downsampling {applied}")
             cam.set_exposure(preset["exposure"])
             cam.set_gain(preset["gain"])
             cam.set_gammaY(preset["gammaY"])
@@ -1179,6 +1197,8 @@ class XimeaProcessCamera:
                     if msg.startswith("OPENED"):
                         print(f"[CAMERA] {msg[7:]} opened")
                         self.opened = now
+                    elif msg.startswith("INFO "):          # information, not an error
+                        print(f"[CAMERA] {msg[5:]}")
                     elif msg.startswith("USB "):           # link report, not an error
                         print(f"[CAMERA] {msg[4:]}")
                         self.usb_info = msg[4:]
@@ -1266,7 +1286,7 @@ class CameraModel:
     is known - and returns the detections in full-frame coordinates. No drawing here."""
 
     def __init__(self, webcam=None, exposure=None, fps=None, roi=ROI_ENABLED, roi_scale=ROI_SCALE,
-                 recalibrate=False):
+                 recalibrate=False, downsample=CAMERA_DOWNSAMPLE):
         import torch
         from ultralytics import YOLO
         from live_test import CONFIDENCE, FPS_XIMEA, MC050_PRESET, MODEL_PATH
@@ -1287,6 +1307,7 @@ class CameraModel:
         if not any(str(n).lower() == STATION_LABEL for n in self.model.names.values()):
             print(f"[WARN] The model has no '{STATION_LABEL}' class - the whole image is used.")
         preset = dict(MC050_PRESET)
+        preset["downsample"] = downsample
         if exposure:
             preset["exposure"] = int(exposure)
         fps = float(fps or FPS_XIMEA)
@@ -1404,9 +1425,15 @@ class CameraModel:
             self.frame_size = (frame.shape[1], frame.shape[0])
             if self._saved is not None:
                 station, area, size, how = self._saved
+                sx, sy = self.frame_size[0] / size[0], self.frame_size[1] / size[1]
                 if tuple(size) == self.frame_size:
                     self.set_areas(station=station, model_area=area, how="file")
                     print(f"[AREA] loaded from {os.path.basename(AREA_FILE)} ({how}). C = measure again.")
+                elif abs(sx - sy) < 0.02:         # same picture, other resolution (e.g. 2x2 <-> 4x4): scale the areas
+                    sc = lambda b: tuple(round(v * (sx if i % 2 == 0 else sy), 1) for i, v in enumerate(b))
+                    self.set_areas(station=sc(station), model_area=tuple(int(v) for v in sc(area)),
+                                   how=f"scaled from {size[0]}x{size[1]}")
+                    print("[AREA] check the areas in the window (A / E to redraw, C = measure again)")
                 else:
                     print(f"[AREA] saved areas are for {size[0]}x{size[1]} frames, the camera gives "
                           f"{self.frame_size[0]}x{self.frame_size[1]}: measuring again")
@@ -2018,7 +2045,7 @@ class FreezeWatch:
 # ---------------------------------------------------------------------------
 def make_camera(args):
     return CameraModel(args.webcam, exposure=args.exposure, fps=args.fps, roi=not args.no_roi, roi_scale=args.roi_scale,
-                       recalibrate=args.recalibrate)
+                       recalibrate=args.recalibrate, downsample=args.downsample)
 
 
 def make_recorder(args, camera, send, mode):
@@ -2153,6 +2180,8 @@ def main():
                     help="detail of the station area for the model: 1 = as trained, <1 faster, >1 finer")
     ap.add_argument("--exposure", type=int, metavar="US", help="camera exposure in microseconds (default: live_test.py)")
     ap.add_argument("--fps", type=float, help="camera frame rate (default: live_test.py)")
+    ap.add_argument("--downsample", type=int, default=CAMERA_DOWNSAMPLE, choices=(2, 3, 4),
+                    help="camera resolution: 4 = 616x514 (default, a quarter of the data), 2 = 1232x1028 (as before)")
     ap.add_argument("--tray-gone", type=float, default=TRAY_GONE_SECONDS,
                     help="seconds without any tray (and no hand at the station) before the round is evaluated "
                          "(default 1.5; a tray seen being carried away counts after 0.4 s)")
