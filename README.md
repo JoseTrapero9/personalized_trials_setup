@@ -245,6 +245,8 @@ python live_evaluator.py --record gui     # record each condition itself (no rec
 python live_evaluator.py --record off --record-fps 25   # no video / other video frame rate
 ```
 
+**Camera drop-outs during a round.** If the model camera is lost during a round (`CAMERA LOST`, about 6 s until it is back) and a slot was never seen, the round is **not judged** instead of counted as incorrect: `Eval_NoVerdict_Round_<r>_camera_lost_...`. The GUI logs it as `assembly_status = camera_lost`, gives no feedback and no points (marker `Assembly_Not_Judged_Camera_Lost_Round_<r>`). A wrong battery the camera did see still counts as incorrect. Markers `Eval_Camera_Lost[_Round_<r>]` / `Eval_Camera_Restored_After_<s>s` mark every drop-out in the recording; the evaluator CSV has a `camera_dropout` column per round. The camera process runs at above-normal priority (Windows).
+
 **Video of the evaluator camera (for the VLM).** The evaluator records its camera to
 `recordings/sXX_<condition>_mc050_<date_time>.mp4` (30 fps, `--record-fps` to change). By default
 (`--record sync`) it records every GUI condition and uses the same `<date_time>` as `ximea_recorder.py` on the

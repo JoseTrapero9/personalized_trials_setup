@@ -253,6 +253,8 @@ class RoundRecord:
         self.final_slots = None
         self.gui_status = ""
         self.gui_source = ""
+        self.cam_restarts_at_start = 0      # camera drop-outs: restart counter when the round began ...
+        self.camera_dropout = False         # ... and whether the camera was lost at any moment of the round
 
 
 class ParadigmTracker:
@@ -288,6 +290,8 @@ class ParadigmTracker:
         self.camera_detail = ""         # e.g. "tray off the station", "STATION NOT FOUND"
         self.frame_time = None          # time.monotonic() of the frame being processed (for the latency stamp)
         self.on_verdict = None          # optional callback(round_record) after correct / incorrect
+        self.camera_ok = True           # frames are arriving (Pipeline.set_camera_state)
+        self.camera_restarts = 0
         if subject and condition:
             self._load_answer_key_for(subject, condition)
 
@@ -412,6 +416,8 @@ class ParadigmTracker:
         self._finish_round()
         rec = RoundRecord(number, ts, duration)
         rec.target_sum, rec.instruction = target_sum, instruction
+        rec.cam_restarts_at_start = self.camera_restarts
+        rec.camera_dropout = not self.camera_ok
         self.round = rec
         self._candidate, self._candidate_count = None, 0
 
@@ -457,6 +463,14 @@ class ParadigmTracker:
         stable = tuple(rec.stable_slots) if rec.stable_slots else EMPTY
         return tuple(cued if cued is not None else seen for cued, seen in zip(rec.slot_cued, stable))
 
+    def set_camera_state(self, ok, restarts):
+        """Called by the model loop: are frames arriving, how often was the camera restarted. A round during which
+        the camera was lost is marked (camera_dropout)."""
+        self.camera_ok, self.camera_restarts = ok, restarts
+        rec = self.round
+        if rec is not None and rec.active and (not ok or restarts > rec.cam_restarts_at_start):
+            rec.camera_dropout = True
+
     def evaluate(self, trigger, ts=None, slots=None):
         """Final verdict of the active round. Slots not seen count as wrong. slots: what to judge
         (default: the per-battery state, see _final_slots)."""
@@ -473,6 +487,17 @@ class ParadigmTracker:
         slots = tuple(slots) if slots is not None else self._final_slots(rec)
         marks = [s is not None and s == e for s, e in zip(slots, rec.expected)]
         rec.final_slots = slots
+        if rec.camera_dropout and not all(marks) and any(s is None for s in slots):
+            # the camera was lost during this round and a slot was never seen: the tray cannot be judged.
+            # No verdict instead of a wrong "incorrect" (the GUI then gives no feedback / no points for it).
+            rec.verdict = "camera_lost"
+            if rec.row is not None:
+                self.table[rec.row].update(marks=marks, result="camera lost")
+            self.send(f"Eval_NoVerdict_Round_{rec.number}_camera_lost_Slots_{fmt_slots(slots)}"
+                      f"_Expected_{fmt_slots(rec.expected)}_Trigger_{trigger}")
+            self._note(f"Round {rec.number}: NOT JUDGED - the camera was lost during the round and saw only "
+                       f"{fmt_slots(slots)}")
+            return
         rec.verdict = "correct" if all(marks) else "incorrect"
         self.prev_final = slots
         if rec.row is not None:
@@ -644,7 +669,7 @@ class ParadigmTracker:
                             "expected_source", "read_slots", "read_sum", "verdict", "trigger", "eval_s",
                             "first_correct_s", "first_deliver_s", "deliver_count", "handover_s",
                             "correct_before_deliver", "overtime", "point", "gui_status", "gui_source",
-                            "battery_cues"])
+                            "battery_cues", "camera_dropout"])
             w.writerow([
                 self.subject, self.condition, rec.number, rec.target_sum, rec.instruction,
                 fmt_slots(rec.expected), rec.expected_source, fmt_slots(rec.final_slots),
@@ -654,6 +679,7 @@ class ParadigmTracker:
                 rec.first_correct is not None and (first_deliver is None or rec.first_correct <= first_deliver),
                 rec.overtime, rec.point, rec.gui_status, rec.gui_source,
                 " | ".join(f"{t}s slot{k} {c} {'correct' if ok else 'incorrect'}" for t, k, c, ok in rec.cues),
+                rec.camera_dropout,
             ])
 
     def close(self):
@@ -982,7 +1008,7 @@ CAMERA_FRAME_TIMEOUT_MS = 1000     # camera process: wait this long for one fram
 CAMERA_RESTART_SECONDS = 3.0       # no frame this long -> the camera process is killed and started again
 CAMERA_OPEN_SECONDS = 20.0         # time a new camera process gets to deliver its first frame
 CAMERA_BUFFER_BYTES = 64 * 1024 * 1024
-CAMERA_RELEASE_SECONDS = 1.5       # pause between killing a stuck camera process and opening the camera again
+CAMERA_RELEASE_SECONDS = 0.5       # pause between killing a stuck camera process and opening the camera again
 
 
 def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status_q):
@@ -996,6 +1022,12 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
     from multiprocessing import shared_memory
     sys.path[:] = sys_path
     shm = shared_memory.SharedMemory(name=shm_name)
+    if sys.platform == "win32":                 # the camera before the model / video encoding when the CPU is busy
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x8000)  # ABOVE_NORMAL
+        except Exception:
+            pass
 
     def say(text):
         try:
@@ -1414,11 +1446,36 @@ class Pipeline(threading.Thread):
         self.fps = 0.0
         self.model_ms = 0.0
         self.error = ""
+        self._cam_ok = None
+        self._lost_at = None
+
+    def _camera_state(self):
+        """Pass the camera state to the tracker; Eval_Camera_Lost / _Restored markers on the evaluator stream
+        (LabRecorder records them with everything else)."""
+        cam = getattr(self.camera, "cam", None)
+        ok = not getattr(cam, "status", "")
+        restarts = getattr(cam, "restarts", 0)
+        with self.lock:
+            self.tracker.set_camera_state(ok, restarts)
+            if ok != self._cam_ok:
+                now = time.monotonic()
+                if self._cam_ok is None:
+                    pass                                   # program start: nothing to report
+                elif not ok:
+                    self._lost_at = now
+                    rnd = self.tracker.round
+                    self.tracker.send("Eval_Camera_Lost" + (f"_Round_{rnd.number}" if rnd and rnd.active else ""))
+                elif self._lost_at is None:
+                    self.tracker.send("Eval_Camera_Ready")      # first frames after the program started
+                else:
+                    self.tracker.send(f"Eval_Camera_Restored_After_{now - self._lost_at:.1f}s")
+                self._cam_ok = ok
 
     def run(self):
         count, t_fps = 0, time.monotonic()
         while self.running:
             try:
+                self._camera_state()
                 if self.before is not None:
                     with self.lock:
                         self.before()                    # GUI markers, "deliver"
