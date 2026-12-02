@@ -998,10 +998,14 @@ CAMERA_FRAME_TIMEOUT_MS = 1000     # camera process: wait this long for one fram
 CAMERA_RESTART_SECONDS = 3.0       # no frame this long -> the camera process is killed and started again
 CAMERA_OPEN_SECONDS = 20.0         # time a new camera process gets to deliver its first frame
 CAMERA_BUFFER_BYTES = 64 * 1024 * 1024
-CAMERA_DOWNSAMPLE = 4              # model camera: 4 = 4x4 binning (616x514, a quarter of the data of 2x2) to reduce
-                                   # the drop-outs; the model loses almost nothing (it shrinks the station area to
-                                   # ~390 px anyway). If the camera refuses 4x4 it uses 2x2 (1232x1028) as before.
-                                   # --downsample 2 = as before.
+CAMERA_DOWNSAMPLE = 2              # model camera downsampling: 2 = 2x2 (1232x1028). The MC050CG-SY-UB refuses 4x4
+                                   # (tested); --downsample 4 tries it again and falls back to 2x2.
+CAMERA_CROP = True                 # model camera sends only the work area (sensor ROI = saved model area + margin);
+CAMERA_CROP_MARGIN = 0.30          # ... margin on every side, in model-area sizes. --no-crop = whole view.
+CAMERA_SHRINK = 2                  # every frame is shrunk this much on the PC right after it arrives (1232x1028 -> 616x514)
+                                   # before the model and the video. --shrink 1 = full size.
+# The cropped picture is put back at its place in a black frame of the shrunk full size, so the model, the saved
+# areas and the videos keep the same coordinates; the video shows only the work area.
 CAMERA_RELEASE_SECONDS = 0.5       # pause between killing a stuck camera process and opening the camera again
 
 
@@ -1034,6 +1038,72 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
     except Exception as e:
         say(f"CAMERA: XIMEA API not found ({e})")
         return
+
+    shrink = max(1, int(preset.get("shrink", 1)))
+    crop = {}                                 # sensor ROI in camera parameter units, see setup_crop()
+    place = {}                                # where a cropped frame goes in the full frame (worked out on frame 1)
+    if shrink > 1 or preset.get("crop"):
+        import cv2                            # loaded now: the first frame must not wait for it
+
+    def setup_crop(cam):
+        """Sensor ROI = the normalised work area preset['crop'] (fractions of the picture, so it does not matter in
+        which units this camera counts width / height). Undone if the camera does not accept it."""
+        crop.clear()
+        norm = preset.get("crop")
+        if not norm:
+            return
+        try:
+            wp, hp = int(cam.get_param("width")), int(cam.get_param("height"))   # full picture, parameter units
+        except Exception as e:
+            say(f"INFO crop not possible (size unknown: {e}) - whole view")
+            return
+        for xs, ys in ((16, 4), (32, 8), (64, 16)):        # width / offsetX and height / offsetY steps
+            ox = int(norm[0] * wp) // xs * xs
+            oy = int(norm[1] * hp) // ys * ys
+            w = min(wp - ox, -(-int((norm[2] - norm[0]) * wp + (norm[0] * wp - ox)) // xs) * xs)
+            h = min(hp - oy, -(-int((norm[3] - norm[1]) * hp + (norm[1] * hp - oy)) // ys) * ys)
+            try:
+                cam.set_param("width", w)
+                cam.set_param("height", h)
+                cam.set_param("offsetX", ox)
+                cam.set_param("offsetY", oy)
+                crop.update(wp=wp, hp=hp, ox=ox, oy=oy, w=w, h=h)
+                say(f"INFO crop: camera sends only the work area ({w}x{h} of {wp}x{hp} at {ox},{oy} "
+                    f"- {100 * w * h / (wp * hp):.0f} % of the pixels)")
+                return
+            except Exception as e:
+                last = e
+                try:                                       # back to the whole picture before the next try
+                    cam.set_param("offsetX", 0)
+                    cam.set_param("offsetY", 0)
+                    cam.set_param("width", wp)
+                    cam.set_param("height", hp)
+                except Exception:
+                    pass
+        say(f"INFO crop not accepted by the camera ({last}) - whole view")
+
+    def to_output(frame):
+        """Cropped frame -> its place in a black full-size frame; then shrink. Without crop: only shrink."""
+        if crop:
+            fh, fw = frame.shape[:2]
+            if not place:                                  # frame units vs parameter units (e.g. rows binned later)
+                rx, ry = fw / crop["w"], fh / crop["h"]
+                place.update(full_w=round(crop["wp"] * rx), full_h=round(crop["hp"] * ry),
+                             x=round(crop["ox"] * rx), y=round(crop["oy"] * ry))
+                say(f"INFO full picture {place['full_w']}x{place['full_h']}, work area {fw}x{fh} at "
+                    f"{place['x']},{place['y']}; frames out {place['full_w'] // shrink}x{place['full_h'] // shrink}")
+            W, H = place["full_w"] // shrink, place["full_h"] // shrink
+            x, y = place["x"] // shrink, place["y"] // shrink
+            small = cv2.resize(frame, (max(1, fw // shrink), max(1, fh // shrink)), interpolation=cv2.INTER_AREA) \
+                if shrink > 1 else frame
+            out = np.zeros((H, W) + frame.shape[2:], np.uint8)
+            sh, sw = min(small.shape[0], H - y), min(small.shape[1], W - x)
+            out[y:y + sh, x:x + sw] = small[:sh, :sw]
+            return out
+        if shrink > 1:
+            fh, fw = frame.shape[:2]
+            return cv2.resize(frame, (fw // shrink, fh // shrink), interpolation=cv2.INTER_AREA)
+        return frame
 
     def open_camera():
         probe = xiapi.Camera()
@@ -1074,6 +1144,7 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
                             pass
                     applied = "2x2" + (f" ({factor}x{factor} not accepted by the camera)" if factor != 2 else "")
                 say(f"INFO downsampling {applied}")
+            setup_crop(cam)
             cam.set_exposure(preset["exposure"])
             cam.set_gain(preset["gain"])
             cam.set_gammaY(preset["gammaY"])
@@ -1111,6 +1182,8 @@ def _ximea_worker(preset, fps, sys_path, shm_name, meta, lock, new_frame, status
             say(f"CAMERA: no frames (XIMEA error {getattr(err, 'status', '?')})")
             continue
         frame = np.ascontiguousarray(img.get_image_data_numpy())
+        if crop or shrink > 1:
+            frame = np.ascontiguousarray(to_output(frame))
         if frame.ndim == 2:
             frame = frame[:, :, None]
         if frame.nbytes > shm.size:
@@ -1276,7 +1349,7 @@ class CameraModel:
     is known - and returns the detections in full-frame coordinates. No drawing here."""
 
     def __init__(self, webcam=None, exposure=None, fps=None, roi=ROI_ENABLED, roi_scale=ROI_SCALE,
-                 recalibrate=False, downsample=CAMERA_DOWNSAMPLE):
+                 recalibrate=False, downsample=CAMERA_DOWNSAMPLE, crop=CAMERA_CROP, shrink=CAMERA_SHRINK):
         import torch
         from ultralytics import YOLO
         from live_test import CONFIDENCE, FPS_XIMEA, MC050_PRESET, MODEL_PATH
@@ -1298,6 +1371,10 @@ class CameraModel:
             print(f"[WARN] The model has no '{STATION_LABEL}' class - the whole image is used.")
         preset = dict(MC050_PRESET)
         preset["downsample"] = downsample
+        preset["shrink"] = shrink
+        preset["crop"] = self._crop_from_saved() if crop else None
+        if crop and preset["crop"] is None:
+            print("[INFO] Camera crop: no saved areas yet (or --recalibrate) - whole view this time")
         if exposure:
             preset["exposure"] = int(exposure)
         fps = float(fps or FPS_XIMEA)
@@ -1318,6 +1395,16 @@ class CameraModel:
         return "SETTING THE EVALUATION AREA - keep the station visible and empty"
 
     # ------------------------------------------------------------------ fixed areas
+    def _crop_from_saved(self):
+        """Work area for the camera crop: saved model area + CAMERA_CROP_MARGIN, as fractions of the picture."""
+        if self._saved is None:
+            return None
+        _, area, size, _ = self._saved
+        x1, y1, x2, y2 = area
+        mx, my = CAMERA_CROP_MARGIN * (x2 - x1), CAMERA_CROP_MARGIN * (y2 - y1)
+        w, h = size
+        return (max(0.0, (x1 - mx) / w), max(0.0, (y1 - my) / h), min(1.0, (x2 + mx) / w), min(1.0, (y2 + my) / h))
+
     @staticmethod
     def _load_areas():
         try:
@@ -2035,7 +2122,8 @@ class FreezeWatch:
 # ---------------------------------------------------------------------------
 def make_camera(args):
     return CameraModel(args.webcam, exposure=args.exposure, fps=args.fps, roi=not args.no_roi, roi_scale=args.roi_scale,
-                       recalibrate=args.recalibrate, downsample=args.downsample)
+                       recalibrate=args.recalibrate, downsample=args.downsample, crop=CAMERA_CROP and not args.no_crop,
+                       shrink=args.shrink)
 
 
 def make_recorder(args, camera, send, mode):
@@ -2170,8 +2258,11 @@ def main():
                     help="detail of the station area for the model: 1 = as trained, <1 faster, >1 finer")
     ap.add_argument("--exposure", type=int, metavar="US", help="camera exposure in microseconds (default: live_test.py)")
     ap.add_argument("--fps", type=float, help="camera frame rate (default: live_test.py)")
+    ap.add_argument("--no-crop", action="store_true", help="camera sends the whole view (default: only the work area)")
+    ap.add_argument("--shrink", type=int, default=CAMERA_SHRINK, choices=(1, 2),
+                    help="shrink every frame on the PC (default 2: 1232x1028 -> 616x514); 1 = full size")
     ap.add_argument("--downsample", type=int, default=CAMERA_DOWNSAMPLE, choices=(2, 3, 4),
-                    help="camera resolution: 4 = 616x514 (default, a quarter of the data), 2 = 1232x1028 (as before)")
+                    help="camera downsampling: 2 = 1232x1028 (default), 4 = 616x514 if the camera accepts it")
     ap.add_argument("--tray-gone", type=float, default=TRAY_GONE_SECONDS,
                     help="seconds without any tray (and no hand at the station) before the round is evaluated "
                          "(default 1.5; a tray seen being carried away counts after 0.4 s)")
