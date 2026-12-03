@@ -47,7 +47,7 @@ class paradigmcontroller(QWidget):
 
         self.stacked_widget = QStackedWidget()
         self.setup_screen = setupscreen(self.setup_finished_callback, self.start_sus_questionnaire,
-                                        self.start_pretrain)
+                                        self.start_pretrain, self.show_leaderboard)
         self.tutorial_screen = tutorialscreen(self.tutorial_finished_callback, demo_callback=self.play_demo_cue)
         self.start_screen = startscreen(
             self.start_experiment_tracking,
@@ -362,6 +362,13 @@ class paradigmcontroller(QWidget):
                 return
         self.stacked_widget.setCurrentIndex(5)
         self.questionnaire_screen.start_sus(state.subject_number, state.language, finish_cb=self.return_to_setup)
+
+    def show_leaderboard(self):
+        """Show the general leaderboard from the main menu (read-only, returns straight to setup)."""
+        send_marker("Leaderboard_Opened_From_Menu")
+        self.stacked_widget.setCurrentIndex(4)
+        self.scoreboard_screen.show_leaderboard(finish_callback=self.return_to_setup)
+        self.scoreboard_screen.setFocus()
 
     def return_to_setup(self):
         self.start_screen.timer.stop()

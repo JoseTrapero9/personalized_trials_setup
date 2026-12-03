@@ -6,7 +6,7 @@ import time
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
-from PyQt5.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PyQt5.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 import leaderboard
 from config import base_dir
@@ -18,6 +18,8 @@ class ArcadeScoreboardScreen(QWidget):
     def __init__(self, finish_callback):
         super().__init__()
         self.finish_callback = finish_callback
+        self._on_finish = finish_callback
+        self._view_only = False
         self.condition_name = "baseline"
         self.final_score = 0
         self.total = 0
@@ -56,8 +58,8 @@ class ArcadeScoreboardScreen(QWidget):
         layout.addWidget(self.prompt_label)
 
         # 3-letter arcade selector
-        slots_holder = QWidget()
-        slots_layout = QHBoxLayout(slots_holder)
+        self.slots_holder = QWidget()
+        slots_layout = QHBoxLayout(self.slots_holder)
         slots_layout.setSpacing(24)
         slots_layout.setAlignment(Qt.AlignCenter)
 
@@ -70,7 +72,7 @@ class ArcadeScoreboardScreen(QWidget):
             slots_layout.addWidget(lbl)
             self.letter_labels.append(lbl)
 
-        layout.addWidget(slots_holder)
+        layout.addWidget(self.slots_holder)
 
         # Leaderboard table display
         self.board_label = QLabel("")
@@ -88,9 +90,42 @@ class ArcadeScoreboardScreen(QWidget):
         self.footer_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.footer_label)
 
+        self.back_button = QPushButton("Back to Main Menu")
+        self.back_button.setFont(QFont("Courier", 20, QFont.Bold))
+        self.back_button.setFixedWidth(320)
+        self.back_button.setFixedHeight(56)
+        self.back_button.setStyleSheet(
+            "QPushButton { color: #090D16; background-color: #FACC15; border-radius: 10px; padding: 8px 20px; }"
+            "QPushButton:hover { background-color: #FDE047; }"
+        )
+        self.back_button.clicked.connect(lambda: self._on_finish())
+        self.back_button.hide()
+        layout.addWidget(self.back_button, alignment=Qt.AlignCenter)
+
+    def show_leaderboard(self, finish_callback=None):
+        """Read-only view of the general leaderboard opened from the main menu."""
+        self._view_only = True
+        self._on_finish = finish_callback or self.finish_callback
+        self.general = True
+        self.slot_idx = 3
+        self.title_label.setText("HIGH SCORES — ALL BLOCKS")
+        self.score_label.hide()
+        self.prompt_label.hide()
+        self.slots_holder.hide()
+        self.back_button.show()
+        self.footer_label.setText("Press [ESC], [ENTER], or [DOWN ARROW] to return")
+        self._render_leaderboard()
+        self.setFocus()
+
     def start_scoreboard(self, condition_name: str, score: int):
         """Conditions: the GENERAL board (points of all conditions added up, leaderboard.py).
         Training: its own practice board. Initials are asked only if this subject has none yet."""
+        self._view_only = False
+        self._on_finish = self.finish_callback
+        self.score_label.show()
+        self.prompt_label.show()
+        self.slots_holder.show()
+        self.back_button.hide()
         self.condition_name = condition_name
         self.final_score = score
         self.general = condition_name != "training"
@@ -173,7 +208,7 @@ class ArcadeScoreboardScreen(QWidget):
         self._render_leaderboard()
 
     def _render_leaderboard(self):
-        me = str(state.subject_number)
+        me = "" if self._view_only else str(state.subject_number)
         if self.general:
             rows = [(rank, name, pts, subj == me) for rank, name, pts, subj in leaderboard.ranking()]
             empty = "NO SCORES RECORDED YET"
@@ -184,7 +219,7 @@ class ArcadeScoreboardScreen(QWidget):
             self.board_label.setText(empty)
             return
         lines = ["RANK   NAME    SCORE", "--------------------------"]
-        shown = rows[:8]
+        shown = rows if self._view_only else rows[:8]
         mine = next((r for r in rows if r[3]), None)
         for rank, name, pts, is_me in shown:
             lines.append(f" #{rank:<4}  {name:<5}  {pts:05d}" + ("  ◄ YOU" if is_me else ""))
@@ -221,5 +256,8 @@ class ArcadeScoreboardScreen(QWidget):
             elif event.key() in (Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter):
                 self._confirm_slot()
         else:
-            if event.key() in (Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter):
-                self.finish_callback()
+            exit_keys = (Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter, Qt.Key_Escape) if self._view_only else (
+                Qt.Key_Down, Qt.Key_Up, Qt.Key_Return, Qt.Key_Enter
+            )
+            if event.key() in exit_keys:
+                self._on_finish()

@@ -23,11 +23,12 @@ from state import state
 
 
 class setupscreen(QWidget):
-    def __init__(self, switch_callback, questionnaire_callback=None, pretrain_callback=None):
+    def __init__(self, switch_callback, questionnaire_callback=None, pretrain_callback=None, leaderboard_callback=None):
         super().__init__()
         self.switch_callback = switch_callback
         self.questionnaire_callback = questionnaire_callback   # "sus" chosen in the condition menu
         self.pretrain_callback = pretrain_callback             # "pre-train" chosen in the condition menu
+        self.leaderboard_callback = leaderboard_callback       # "Show Leaderboard" button on main menu
         self.init_ui()
 
     def init_ui(self):
@@ -105,6 +106,14 @@ class setupscreen(QWidget):
         self.continue_button.setFixedHeight(60)
         self.continue_button.clicked.connect(self.save_and_continue)
         layout.addWidget(self.continue_button, alignment=Qt.AlignCenter)
+
+        if self.leaderboard_callback is not None:
+            self.leaderboard_button = QPushButton("Show Leaderboard")
+            self.leaderboard_button.setFont(main_font)
+            self.leaderboard_button.setFixedWidth(320)
+            self.leaderboard_button.setFixedHeight(55)
+            self.leaderboard_button.clicked.connect(self.leaderboard_callback)
+            layout.addWidget(self.leaderboard_button, alignment=Qt.AlignCenter)
 
         self.setLayout(layout)
         self._update_audio_status()
