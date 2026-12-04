@@ -153,6 +153,24 @@ def _write_single_row(path, columns, row):
     return path
 
 
+def previous_nasatlx(subject, current_condition):
+    """NASA-TLX answers of this subject's OTHER conditions (for the 'show my previous answers' button):
+    [(condition, {scale id: gradation 0..20}, timestamp)], oldest first."""
+    out = []
+    for cond in QUESTIONNAIRE_CONDITIONS:
+        if cond == current_condition:
+            continue
+        path = nasatlx_path(subject, cond)
+        try:
+            with open(path, newline="", encoding="utf-8") as f:
+                row = next(csv.DictReader(f))
+            steps = {it["id"]: int(round(float(row[it["id"]]) * (TLX_STEPS - 1) / 100)) for it in NASA_TLX}
+            out.append((cond, steps, row.get("timestamp", "")))
+        except (OSError, StopIteration, KeyError, ValueError):
+            continue
+    return sorted(out, key=lambda x: x[2])
+
+
 def save_nasatlx(subject, condition, steps, language="en", game_mode=""):
     """steps: one gradation 0..20 per NASA_TLX scale. Saved as 0-100 scores (step * 5) plus the raw TLX mean."""
     scores = [int(s) * 100 // (TLX_STEPS - 1) for s in steps]

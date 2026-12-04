@@ -99,7 +99,8 @@ class tutorialscreen(QWidget):
                    ip=POINTS_PER_STEP * HARD_INSTRUCTION_MULTIPLIER, fp=FAIL_PENALTY * HARD_PENALTY_MULTIPLIER,
                    s=TASK_SECONDS_DEFAULT, b=len(TRAINING_CONDITIONS), k=TRAINING_ROUNDS, blocks=blocks)
         steps = list(TUTORIAL.get(state.language, TUTORIAL["en"]))
-        steps.insert(4, HARD_TUTORIAL_STEP.get(state.language, HARD_TUTORIAL_STEP["en"]))   # the only game mode
+        at = next((i for i, (title, _) in enumerate(steps) if title == "Checkpoints"), 4)
+        steps.insert(at, HARD_TUTORIAL_STEP.get(state.language, HARD_TUTORIAL_STEP["en"]))   # the only game mode
         self.body_label.setFont(QFont("Helvetica", 24))
         self._load([(title, body.format(**fmt) if "{" in body else body) for title, body in steps],
                    self.finish_callback, lambda i, n: t("tut_header", i=i, n=n), t("tut_continue"),

@@ -145,6 +145,12 @@ TUTORIAL = {"en": [
          "Left button = <b>←</b> &nbsp; Middle button = <b>↓</b> &nbsp; Right button = <b>→</b><br><br>"
          "The buttons <b>stop changing</b> while a problem is active.<br>"
          "One wrong key or running out of time = problem failed, you lose points, and the radio goes on."),
+        ("Radio · One button, then the next",
+         "When the radio names two buttons:<br><br>"
+         "<b>Press first the first button you hear, then press the second button.</b><br><br>"
+         "<span style='color:#B42318'><b>Don't press them simultaneously!</b></span><br>"
+         "If you press both keys at once, the game may read them in the wrong order and count a mistake: "
+         "one key, then the other."),
         ("Checkpoints",
          "After <b>{n} problems</b> the radio pauses for <b>{r} seconds</b>: bring back the empty piece "
          "and take parts from <b>Container I or II</b> (the screen tells you which)."),
