@@ -75,7 +75,6 @@ T = {
     "wu_stage_listen": {"en": "LISTEN ONLY"},
     "wu_progress": {"en": "Instruction {i} of {n}  ·  solved {k}"},
     "wu_listen": {"en": "🔊 Listen to the radio..."},
-    "wu_between": {"en": "Between instructions: press the button whose <b>color matches its word</b> (+{p})."},
     "wu_solved": {"en": "✔ Well done!"},
     "wu_wrong": {"en": "✘ Not quite. The answer was:"},
     "wu_timeout": {"en": "⏱ Too slow. The answer was:"},
@@ -131,7 +130,7 @@ TUTORIAL = {"en": [
          "Today you keep a power plant running <b>and</b> build batteries, both at the same time.<br><br>"
          "• <b>Radio task</b>: listen to the plant radio and press buttons with <b>←</b> <b>↓</b> <b>→</b><br>"
          "• <b>Battery task</b>: build batteries on the tray in front of you<br><br>"
-         "Both tasks count, so try to keep both going."),
+         "<b>BOTH TASKS COUNT, SO WORK ON PARALLEL/BOTH SIMULTANEOUSLY.</b>"),
         ("Radio · Listen",
          "The plant radio talks all the time.<br><br>"
          "When something breaks (<i>\"Oh no, a short circuit!\"</i>), the radio tells you "
@@ -145,10 +144,10 @@ TUTORIAL = {"en": [
          "Left button = <b>←</b> &nbsp; Middle button = <b>↓</b> &nbsp; Right button = <b>→</b><br><br>"
          "The buttons <b>stop changing</b> while a problem is active.<br>"
          "One wrong key or running out of time = problem failed, you lose points, and the radio goes on."),
-        ("Radio · One button, then the next",
+        ("Radio · <b>One button, then the next</b>",
          "When the radio names two buttons:<br><br>"
-         "<b>Press first the first button you hear, then press the second button.</b><br><br>"
-         "<span style='color:#B42318'><b>Don't press them simultaneously!</b></span><br>"
+         "<b>Press FIRST the FIRST button you hear, THEN press the SECOND button.</b><br><br>"
+         "<span style='color:#B42318'><b>DON'T press them simultaneously!</b></span><br>"
          "If you press both keys at once, the game may read them in the wrong order and count a mistake: "
          "one key, then the other."),
         ("Checkpoints",

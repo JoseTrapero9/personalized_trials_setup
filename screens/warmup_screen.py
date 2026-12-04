@@ -112,11 +112,9 @@ class RadioWarmupScreen(QWidget):
         self.caption = _label(24, True, "#0F172A")
         self.caption.setStyleSheet("color: #0F172A; background-color: #FEF9C3; border-radius: 10px; padding: 14px;")
         self.feedback = _label(20, True)
-        self.between = _label(16, False, "#475467")
         for w in (self.title, self.intro, self.stage, self.progress, self.caption, self.feedback):
             p.addWidget(w)
         p.addStretch(1)
-        p.addWidget(self.between)
         row, self.again_btn, self.cont_btn = _buttons(self.restart, self._continue)
         p.addLayout(row)
         lay.addWidget(panel, stretch=5)
@@ -128,7 +126,6 @@ class RadioWarmupScreen(QWidget):
         self.finish_cb = finish_cb
         self.title.setText(t("wu_radio_title"))
         self.intro.setText(t("wu_radio_intro"))
-        self.between.setText(t("wu_between", p=IDLE_HIT_POINTS))
         self.again_btn.setText(t("wu_again"))
         self.cont_btn.setText(t("wu_continue"))
         self.restart()
