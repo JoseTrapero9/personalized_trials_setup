@@ -10,7 +10,7 @@ import os
 
 from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QPainter, QPen
-from PyQt5.QtWidgets import QWidget
+from PyQt5.QtWidgets import QPushButton, QWidget
 
 import questionnaires as q
 from lsl_markers import send_marker
@@ -21,6 +21,7 @@ LEFT, RIGHT = 70.0, 1850.0
 LIKERT_X0, LIKERT_DX = 1330.0, 112.0           # first answer circle, distance between circles
 TLX_X0, TLX_X1 = 1000.0, 1800.0                # ends of the 21-gradation scale
 BUTTON = QRectF(1570, 1010, 280, 54)
+PREV_BUTTON = QRectF(1450, 212, 400, 44)      # "show my previous answers" (NASA-TLX), canvas coordinates
 
 
 def _font(px, bold=False):
@@ -41,6 +42,12 @@ class QuestionnaireScreen(QWidget):
         self._on_page_done = None
         self._finish_cb = None
         self._drag_row = None
+        self.show_previous = False
+        self.prev_button = QPushButton("", self)   # NASA-TLX: show / hide the answers of earlier conditions
+        self.prev_button.setFocusPolicy(Qt.NoFocus)   # the keys stay on the questionnaire
+        self.prev_button.setCursor(Qt.PointingHandCursor)
+        self.prev_button.clicked.connect(self._toggle_previous)
+        self.prev_button.hide()
 
     # ------------------------------------------------------------------ flows
     def start_nasatlx(self, subject, condition, language, game_mode, finish_cb):
@@ -49,6 +56,7 @@ class QuestionnaireScreen(QWidget):
         send_marker(f"NasaTLX_Started_{condition}")
 
         def done(steps):
+            self.prev_button.hide()
             path = q.save_nasatlx(subject, condition, steps, language, game_mode)
             raw = sum(steps) * 100 / (q.TLX_STEPS - 1) / len(steps)
             send_marker(f"NasaTLX_Saved_{condition}_Raw_{raw:.1f}")
@@ -64,7 +72,11 @@ class QuestionnaireScreen(QWidget):
             "rows": [{"title": q.loc(it["title"], language), "text": q.loc(it["question"], language),
                       "low": q.loc(it["low"], language), "high": q.loc(it["high"], language)}
                      for it in q.NASA_TLX],
+            "previous": q.previous_nasatlx(subject, condition),
+            "condition": condition,
         }, done)
+        self.show_previous = False
+        self._update_prev_button()
 
     def start_sus(self, subject, language, finish_cb):
         """Experience questionnaire for every condition, then the per-subject summary files, then finish_cb()."""
@@ -129,9 +141,76 @@ class QuestionnaireScreen(QWidget):
         self.update()
 
     def _finish(self):
+        self.prev_button.hide()
         self.page = None
         if self._finish_cb is not None:
             self._finish_cb()
+
+    # ------------------------------------------------------------------ previous NASA-TLX answers
+    def _toggle_previous(self):
+        self.show_previous = not self.show_previous
+        send_marker(f"NasaTLX_Previous_{'Shown' if self.show_previous else 'Hidden'}_{self.page.get('condition', '')}")
+        self._update_prev_button()
+        self.update()
+
+    def _update_prev_button(self):
+        page = self.page
+        prev = page.get("previous") if page and page["kind"] == "tlx" else None
+        if not prev:
+            self.prev_button.hide()
+            return
+        s, ox, oy = self._transform()
+        r = PREV_BUTTON
+        self.prev_button.setGeometry(int(ox + r.x() * s), int(oy + r.y() * s), int(r.width() * s), int(r.height() * s))
+        on = self.show_previous
+        self.prev_button.setText(("Hide my previous answers" if on else f"Show my previous answers ({len(prev)})"))
+        self.prev_button.setStyleSheet(
+            f"QPushButton {{ font: bold {max(10, int(19 * s))}px 'Helvetica'; border-radius: 10px; padding: 4px 14px;"
+            f" color: {'#FFFFFF' if on else '#0F172A'}; background-color: {'#334155' if on else '#E2E8F0'};"
+            f" border: 2px solid #334155; }}")
+        self.prev_button.show()
+        self.prev_button.raise_()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._update_prev_button()
+
+    def _paint_previous(self, p, page, i, row_top, base):
+        """Earlier conditions on scale i: a small marker in the condition colour above the gradation they chose."""
+        scale = q.NASA_TLX[i]["id"]
+        seen = {}
+        for cond, steps, _ in page["previous"]:
+            k = steps.get(scale)
+            if k is None:
+                continue
+            n = seen.get(k, 0)                                  # same gradation: put markers side by side
+            seen[k] = n + 1
+            x = self._point_x(k) + (0, 14, -14, 28)[min(n, 3)]
+            y = row_top + 6
+            p.setPen(QPen(QColor("white"), 1.5))
+            p.setBrush(QColor(q.CONDITION_LABELS[cond]["color"]))
+            p.drawPolygon(QPointF(x - 9, y), QPointF(x + 9, y), QPointF(x, y + 14))
+
+    PREV_NAMES = {"baseline": "No feedback", "audio": "Sound", "haptic": "Vest", "audio_haptic": "Sound + vest"}
+
+    def _paint_previous_legend(self, p, page):
+        """Which colour is which earlier condition: right of the title."""
+        p.setFont(_font(19, True))
+        fm = p.fontMetrics()
+        items = [(cond, self.PREV_NAMES.get(cond, cond)) for cond, _, _ in page["previous"]]
+        head = "Your previous answers:"
+        total = fm.horizontalAdvance(head) + sum(34 + fm.horizontalAdvance(t) + 26 for _, t in items)
+        x = RIGHT - total
+        p.setPen(QColor("#334155"))
+        p.drawText(QRectF(x, 84, 400, 40), Qt.AlignVCenter | Qt.AlignLeft, head)
+        x += fm.horizontalAdvance(head) + 26
+        for cond, text in items:
+            p.setPen(QPen(QColor("white"), 1.5))
+            p.setBrush(QColor(q.CONDITION_LABELS[cond]["color"]))
+            p.drawPolygon(QPointF(x, 96), QPointF(x + 20, 96), QPointF(x + 10, 112))
+            p.setPen(QColor("#111827"))
+            p.drawText(QRectF(x + 28, 84, 300, 40), Qt.AlignVCenter | Qt.AlignLeft, text)
+            x += 34 + fm.horizontalAdvance(text) + 26
 
     # ------------------------------------------------------------------ geometry
     def _transform(self):
@@ -277,7 +356,10 @@ class QuestionnaireScreen(QWidget):
             p.drawText(QRectF(LEFT + 24, 142, 1740, 64), Qt.AlignVCenter | Qt.AlignLeft, page["bar"])
             p.setPen(QColor("#475467"))
             p.setFont(_font(20))
+            show_prev = page["kind"] == "tlx" and self.show_previous and page.get("previous")
             p.drawText(QRectF(LEFT, 214, 1200, 40), Qt.AlignVCenter | Qt.AlignLeft, page["sub"])
+            if show_prev:
+                self._paint_previous_legend(p, page)
             if page["kind"] == "tlx":
                 self._paint_tlx(p, page)
             else:
@@ -354,6 +436,8 @@ class QuestionnaireScreen(QWidget):
                 x = self._point_x(k)
                 tall = 34 if k == (q.TLX_STEPS - 1) // 2 else 22  # the middle tick is taller, like the paper form
                 p.drawLine(QPointF(x, base), QPointF(x, base - tall))
+            if self.show_previous and page.get("previous"):
+                self._paint_previous(p, page, i, y, base)
             if self.answers[i] is not None:
                 x = self._point_x(self.answers[i])
                 p.setPen(QPen(QColor("#0F766E"), 3))
